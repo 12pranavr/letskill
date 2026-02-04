@@ -1,0 +1,25 @@
+{
+  "name": "systemai",
+  "version": "1.0.0",
+  "description": "Autonomous AI agent with system control capabilities",
+  "type": "module",
+  "scripts": {
+    "dev": "concurrently \"npm run server\" \"npm run client\"",
+    "server": "node server.js",
+    "client": "cd src/frontend && npm run dev",
+    "build": "cd src/frontend && npm run build"
+  },
+  "keywords": ["ai", "automation", "gemini", "system-control"],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "@google/generative-ai": "^0.21.0",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.21.2",
+    "ws": "^8.18.0"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}

@@ -1,0 +1,66 @@
+.memory-viewer {
+    padding: var(--space-lg);
+    max-height: 400px;
+    display: flex;
+    flex-direction: column;
+}
+
+.memory-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--space-md);
+    padding-bottom: var(--space-md);
+    border-bottom: 1px solid var(--glass-border);
+}
+
+.memory-title {
+    font-family: 'Outfit', sans-serif;
+    font-size: 1.3rem;
+    margin: 0;
+}
+
+.btn-sm {
+    padding: var(--space-xs) var(--space-md);
+    font-size: 0.9rem;
+}
+
+.memory-list {
+    flex: 1;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+}
+
+.memory-loading,
+.memory-empty {
+    text-align: center;
+    padding: var(--space-xl);
+    color: var(--text-secondary);
+}
+
+.memory-item {
+    padding: var(--space-md);
+    border-radius: var(--radius-sm);
+    border-left: 3px solid var(--neon-blue);
+}
+
+.memory-command {
+    color: var(--text-primary);
+    font-weight: 500;
+    margin-bottom: var(--space-xs);
+    font-family: 'Outfit', sans-serif;
+}
+
+.memory-meta {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    flex-wrap: wrap;
+}
+
+.memory-time {
+    color: var(--text-muted);
+    font-size: 0.85rem;
+}

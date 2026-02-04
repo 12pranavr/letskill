@@ -1,0 +1,90 @@
+.permission-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(var(--blur-sm));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    animation: fadeIn 0.3s ease;
+}
+
+.permission-dialog {
+    max-width: 500px;
+    width: 90%;
+    padding: var(--space-xl);
+}
+
+.permission-header {
+    text-align: center;
+    margin-bottom: var(--space-lg);
+}
+
+.permission-icon {
+    font-size: 4rem;
+    margin-bottom: var(--space-md);
+    animation: pulse 2s infinite;
+}
+
+.permission-title {
+    font-family: 'Outfit', sans-serif;
+    font-size: 1.8rem;
+    margin: 0;
+}
+
+.permission-body {
+    margin-bottom: var(--space-lg);
+}
+
+.permission-detail {
+    margin-bottom: var(--space-md);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+}
+
+.detail-label {
+    font-weight: 600;
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.detail-value {
+    color: var(--text-primary);
+    font-size: 1rem;
+}
+
+.detail-params {
+    padding: var(--space-md);
+    border-radius: var(--radius-sm);
+    overflow-x: auto;
+    font-family: 'Courier New', monospace;
+    font-size: 0.85rem;
+    color: var(--neon-blue);
+}
+
+.text-success {
+    color: var(--neon-green);
+}
+
+.text-danger {
+    color: var(--neon-pink);
+}
+
+.permission-actions {
+    display: flex;
+    gap: var(--space-md);
+    justify-content: center;
+}
+
+.permission-actions .btn {
+    flex: 1;
+    padding: var(--space-md);
+    font-size: 1.1rem;
+}
