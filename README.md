@@ -1,19 +1,19 @@
-# SystemAI - Autonomous System Control Agent
+# Monk by Gemini - AI-Powered Autonomous Agent
 
-![SystemAI](https://img.shields.io/badge/AI-Gemini%203-blue)
+![Monk](https://img.shields.io/badge/AI-Gemini%203-blue)
 ![License](https://img.shields.io/badge/license-MIT-green)
 ![Platform](https://img.shields.io/badge/platform-Windows-lightgrey)
 
-**SystemAI** is an autonomous AI agent with direct system control capabilities. Using Google's Gemini AI, it intelligently parses natural language commands and executes system operations through a beautiful glassmorphism UI.
+**Monk by Gemini** is an AI-powered autonomous agent with direct system control capabilities. Using Google's Gemini AI, it intelligently parses natural language commands and executes system operations through a beautiful minimalist dark UI.
 
 ## ✨ Features
 
 - 🤖 **Intelligent Command Processing** - Powered by Gemini AI (gemini-2.0-flash-exp)
 - 🛡️ **4-Level Permission System** - Protects against destructive actions
-- 🎨 **Glassmorphism UI** - Modern, stunning visual design
+- 🎨 **Minimalist Dark UI** - Clean, modern design with frosted glass effects
 - ⚡ **Real-time Updates** - WebSocket-powered live feedback
 - 💾 **Persistent Memory** - Learns from command history
-- 🔧 **System Tool** - File operations, app control, browser automation, and more
+- 🔧 **System Tools** - File operations, app control, browser automation, and more
 
 ## 🚀 Quick Start
 
@@ -27,7 +27,7 @@
 
 1. **Clone or navigate to the project directory**
    ```bash
-   cd c:/Users/iampr/OneDrive/Desktop/claw
+   cd c:/Users/iampr/OneDrive/Desktop/letskill
    ```
 
 2. **Install backend dependencies**
@@ -69,7 +69,7 @@ Terminal 2 (Frontend):
 npm run client
 ```
 
-Access the application at: **http://localhost:5173**
+Access the application at: **http://localhost:5174**
 
 ## 🎮 Usage
 
@@ -97,6 +97,9 @@ Access the application at: **http://localhost:5173**
 - `get clipboard`
 - `set clipboard Hello World`
 
+**Control Commands:**
+- `stop` or `/stop` - Halt any ongoing execution immediately
+
 ### Chat Mode
 
 Ask questions naturally:
@@ -106,7 +109,7 @@ Ask questions naturally:
 
 ## 🛡️ Permission System
 
-SystemAI uses a 4-level permission system:
+Monk uses a 4-level permission system:
 
 | Level | Risk | Behavior | Examples |
 |-------|------|----------|----------|
@@ -118,7 +121,7 @@ SystemAI uses a 4-level permission system:
 ## 🏗️ Architecture
 
 ```
-SystemAI/
+Monk/
 ├── server.js                    # Express backend + WebSocket
 ├── src/
 │   ├── ai/
@@ -140,18 +143,18 @@ SystemAI/
 │       ├── src/
 │       │   ├── App.jsx           # Main application
 │       │   ├── components/       # UI components
-│       │   └── styles/           # Glassmorphism CSS
+│       │   └── styles/           # Minimalist CSS
 │       └── index.html
 └── package.json
 ```
 
-## 🎨 Glassmorphism Design  
+## 🎨 Minimalist Design  
 
 The UI features:
-- ✨ Semi-transparent glass cards with backdrop blur
-- 🌈 Vibrant gradients and neon accents
-- 🎭 Smooth animations and micro-interactions
-- 💫 Pulsing effects and shimmer animations
+- ✨ Frosted glass effects with backdrop blur
+- � Pure black/gray color palette
+- 🔤 Clean typography with monospace for technical content
+- 💫 Subtle animations and transitions
 - 📱 Fully responsive design
 
 ## 🔧 API Endpoints
@@ -182,7 +185,7 @@ Server health check
 
 ## 🤝 Contributing
 
-SystemAI is designed for personal use. Feel free to customize and extend the tool set as needed.
+Monk is designed for personal use. Feel free to customize and extend the tool set as needed.
 
 ## 📝 License
 
@@ -205,4 +208,4 @@ MIT License - feel free to use and modify as you wish.
 
 ---
 
-**Built with ❤️ using Gemini AI**
+**Monk by Gemini - Built with ❤️ using Gemini AI**

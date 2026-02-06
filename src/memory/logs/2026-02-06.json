@@ -1,0 +1,2363 @@
+[
+  {
+    "timestamp": "2026-02-06T02:59:01.715Z",
+    "sessionId": "default",
+    "command": "my name is pranav",
+    "mode": "COMMAND",
+    "tools": [
+      {
+        "name": "setMyName",
+        "params": {
+          "name": "pranav"
+        }
+      }
+    ],
+    "results": [
+      {
+        "success": true,
+        "message": "Nice to meet you, [object Object]! I'll remember that.",
+        "toolName": "setMyName",
+        "timestamp": "2026-02-06T02:59:01.706Z"
+      }
+    ],
+    "success": true
+  },
+  {
+    "timestamp": "2026-02-06T03:23:28.545Z",
+    "sessionId": "default",
+    "command": "remind me to go out at 11 am today ",
+    "mode": "COMMAND",
+    "tools": [
+      {
+        "name": "setReminder",
+        "params": {
+          "time": "2026-02-06T11:00:00",
+          "message": "go out"
+        }
+      }
+    ],
+    "results": [
+      {
+        "success": true,
+        "message": "Reminder set for 2026-02-06T11:00:00: \"go out\"",
+        "id": "1770348208540",
+        "toolName": "setReminder",
+        "timestamp": "2026-02-06T03:23:28.541Z"
+      }
+    ],
+    "success": true
+  },
+  {
+    "timestamp": "2026-02-06T03:25:24.646Z",
+    "sessionId": "default",
+    "command": "list directory ~/Desktop",
+    "mode": "COMMAND",
+    "tools": [
+      {
+        "name": "listDirectory",
+        "params": {
+          "path": "~/Desktop"
+        }
+      }
+    ],
+    "results": [
+      {
+        "success": true,
+        "message": "Contents of C:\\Users\\iampr\\Desktop:\n📄 btc.txt\n📄 decoded_image.png\n📁 markXI",
+        "data": [
+          {
+            "name": "btc.txt",
+            "isDirectory": false
+          },
+          {
+            "name": "decoded_image.png",
+            "isDirectory": false
+          },
+          {
+            "name": "markXI",
+            "isDirectory": true
+          }
+        ],
+        "permissionLevel": 0,
+        "toolName": "listDirectory",
+        "timestamp": "2026-02-06T03:25:24.643Z"
+      }
+    ],
+    "success": true
+  },
+  {
+    "timestamp": "2026-02-06T03:25:36.451Z",
+    "sessionId": "default",
+    "command": "get system info",
+    "mode": "COMMAND",
+    "tools": [
+      {
+        "name": "getSystemInfo",
+        "params": {}
+      }
+    ],
+    "results": [
+      {
+        "success": true,
+        "message": "System Information:\nplatform: win32\nos: Windows_NT\nrelease: 10.0.26300\narch: x64\ncpus: 16\ncpuModel: 12th Gen Intel(R) Core(TM) i7-12650H\ntotalMemory: 15.68 GB\nfreeMemory: 1.78 GB\nuptime: 12.16 hours",
+        "data": {
+          "platform": "win32",
+          "os": "Windows_NT",
+          "release": "10.0.26300",
+          "arch": "x64",
+          "cpus": 16,
+          "cpuModel": "12th Gen Intel(R) Core(TM) i7-12650H",
+          "totalMemory": "15.68 GB",
+          "freeMemory": "1.78 GB",
+          "uptime": "12.16 hours"
+        },
+        "permissionLevel": 0,
+        "toolName": "getSystemInfo",
+        "timestamp": "2026-02-06T03:25:36.448Z"
+      }
+    ],
+    "success": true
+  },
+  {
+    "timestamp": "2026-02-06T04:25:15.131Z",
+    "sessionId": "default",
+    "command": "decrease the volume by 50 %",
+    "mode": "COMMAND",
+    "tools": [
+      {
+        "name": "getVolume",
+        "params": {}
+      }
+    ],
+    "results": [
+      {
+        "success": true,
+        "level": 50,
+        "message": "Current volume: 50%",
+        "toolName": "getVolume",
+        "timestamp": "2026-02-06T04:25:15.131Z"
+      }
+    ],
+    "success": true
+  },
+  {
+    "timestamp": "2026-02-06T06:06:24.425Z",
+    "sessionId": "default",
+    "command": "get system info",
+    "mode": "COMMAND",
+    "tools": [
+      {
+        "name": "getSystemInfo",
+        "params": {}
+      }
+    ],
+    "results": [
+      {
+        "success": true,
+        "message": "System Information:\nplatform: win32\nos: Windows_NT\nrelease: 10.0.26300\narch: x64\ncpus: 16\ncpuModel: 12th Gen Intel(R) Core(TM) i7-12650H\ntotalMemory: 15.68 GB\nfreeMemory: 0.85 GB\nuptime: 14.84 hours",
+        "data": {
+          "platform": "win32",
+          "os": "Windows_NT",
+          "release": "10.0.26300",
+          "arch": "x64",
+          "cpus": 16,
+          "cpuModel": "12th Gen Intel(R) Core(TM) i7-12650H",
+          "totalMemory": "15.68 GB",
+          "freeMemory": "0.85 GB",
+          "uptime": "14.84 hours"
+        },
+        "permissionLevel": 0,
+        "toolName": "getSystemInfo",
+        "timestamp": "2026-02-06T06:06:24.422Z"
+      }
+    ],
+    "success": true
+  },
+  {
+    "timestamp": "2026-02-06T06:11:27.615Z",
+    "sessionId": "default",
+    "command": "get system info",
+    "mode": "COMMAND",
+    "tools": [
+      {
+        "name": "getSystemInfo",
+        "params": {}
+      }
+    ],
+    "results": [
+      {
+        "success": true,
+        "message": "System Information:\nplatform: win32\nos: Windows_NT\nrelease: 10.0.26300\narch: x64\ncpus: 16\ncpuModel: 12th Gen Intel(R) Core(TM) i7-12650H\ntotalMemory: 15.68 GB\nfreeMemory: 1.91 GB\nuptime: 14.92 hours",
+        "data": {
+          "platform": "win32",
+          "os": "Windows_NT",
+          "release": "10.0.26300",
+          "arch": "x64",
+          "cpus": 16,
+          "cpuModel": "12th Gen Intel(R) Core(TM) i7-12650H",
+          "totalMemory": "15.68 GB",
+          "freeMemory": "1.91 GB",
+          "uptime": "14.92 hours"
+        },
+        "permissionLevel": 0,
+        "toolName": "getSystemInfo",
+        "timestamp": "2026-02-06T06:11:27.613Z"
+      }
+    ],
+    "success": true
+  },
+  {
+    "timestamp": "2026-02-06T06:12:37.071Z",
+    "sessionId": "default",
+    "command": "check running processes",
+    "mode": "COMMAND",
+    "tools": [
+      {
+        "name": "getRunningProcesses",
+        "params": {}
+      }
+    ],
+    "results": [
+      {
+        "success": true,
+        "message": "Active processes:\nAdBlock360 (PID: 30672)\nAdBlock360Svc (PID: 11988)\nAggregatorHost (PID: 9980)\nAntigravity (PID: 3500)\nAntigravity (PID: 4828)\nAntigravity (PID: 6764)\nAntigravity (PID: 7028)\nAntigravity (PID: 8648)\nAntigravity (PID: 8744)\nAntigravity (PID: 12776)\nAntigravity (PID: 13456)\nAntigravity (PID: 14568)\nAntigravity (PID: 14612)\nAntigravity (PID: 14708)\nAntigravity (PID: 18908)\nAntigravity (PID: 20860)\nAntigravity (PID: 21236)\nAntigravity (PID: 22152)\nAntigravity (PID: 23064)\nAntigravity (PID: 23728)",
+        "data": [
+          {
+            "Name": "AdBlock360",
+            "Id": 30672,
+            "CPU": 1.390625
+          },
+          {
+            "Name": "AdBlock360Svc",
+            "Id": 11988,
+            "CPU": null
+          },
+          {
+            "Name": "AggregatorHost",
+            "Id": 9980,
+            "CPU": null
+          },
+          {
+            "Name": "Antigravity",
+            "Id": 3500,
+            "CPU": 1.328125
+          },
+          {
+            "Name": "Antigravity",
+            "Id": 4828,
+            "CPU": 11.1875
+          },
+          {
+            "Name": "Antigravity",
+            "Id": 6764,
+            "CPU": 2.875
+          },
+          {
+            "Name": "Antigravity",
+            "Id": 7028,
+            "CPU": 275.609375
+          },
+          {
+            "Name": "Antigravity",
+            "Id": 8648,
+            "CPU": 15.78125
+          },
+          {
+            "Name": "Antigravity",
+            "Id": 8744,
+            "CPU": 1.046875
+          },
+          {
+            "Name": "Antigravity",
+            "Id": 12776,
+            "CPU": 1.546875
+          },
+          {
+            "Name": "Antigravity",
+            "Id": 13456,
+            "CPU": 85.703125
+          },
+          {
+            "Name": "Antigravity",
+            "Id": 14568,
+            "CPU": 1.84375
+          },
+          {
+            "Name": "Antigravity",
+            "Id": 14612,
+            "CPU": 0.1875
+          },
+          {
+            "Name": "Antigravity",
+            "Id": 14708,
+            "CPU": 2.375
+          },
+          {
+            "Name": "Antigravity",
+            "Id": 18908,
+            "CPU": 1.46875
+          },
+          {
+            "Name": "Antigravity",
+            "Id": 20860,
+            "CPU": 408.515625
+          },
+          {
+            "Name": "Antigravity",
+            "Id": 21236,
+            "CPU": 4429.515625
+          },
+          {
+            "Name": "Antigravity",
+            "Id": 22152,
+            "CPU": 300.625
+          },
+          {
+            "Name": "Antigravity",
+            "Id": 23064,
+            "CPU": 1.53125
+          },
+          {
+            "Name": "Antigravity",
+            "Id": 23728,
+            "CPU": 109.515625
+          },
+          {
+            "Name": "Antigravity",
+            "Id": 24064,
+            "CPU": 1457.890625
+          },
+          {
+            "Name": "Antigravity",
+            "Id": 26668,
+            "CPU": 0.9375
+          },
+          {
+            "Name": "Antigravity",
+            "Id": 28296,
+            "CPU": 0.4375
+          },
+          {
+            "Name": "Antigravity",
+            "Id": 28712,
+            "CPU": 21.140625
+          },
+          {
+            "Name": "Antigravity",
+            "Id": 29956,
+            "CPU": 1.046875
+          },
+          {
+            "Name": "Antigravity",
+            "Id": 31284,
+            "CPU": 22.5
+          },
+          {
+            "Name": "Antigravity",
+            "Id": 33144,
+            "CPU": 20.390625
+          },
+          {
+            "Name": "Antigravity",
+            "Id": 34460,
+            "CPU": 8.859375
+          },
+          {
+            "Name": "Antigravity",
+            "Id": 36340,
+            "CPU": 12.515625
+          },
+          {
+            "Name": "Antigravity",
+            "Id": 37428,
+            "CPU": 2.75
+          },
+          {
+            "Name": "AppHelperCap",
+            "Id": 3712,
+            "CPU": null
+          },
+          {
+            "Name": "ApplicationFrameHost",
+            "Id": 14536,
+            "CPU": 0.71875
+          },
+          {
+            "Name": "ArcControl",
+            "Id": 27420,
+            "CPU": 13.15625
+          },
+          {
+            "Name": "ArcControlAssist",
+            "Id": 2820,
+            "CPU": 0.5625
+          },
+          {
+            "Name": "ArcControlAssist",
+            "Id": 4208,
+            "CPU": 0.359375
+          },
+          {
+            "Name": "ArcControlAssist",
+            "Id": 13648,
+            "CPU": 79.40625
+          },
+          {
+            "Name": "ArcControlAssist",
+            "Id": 15448,
+            "CPU": 2.25
+          },
+          {
+            "Name": "ArcControlAssist",
+            "Id": 29364,
+            "CPU": 1.765625
+          },
+          {
+            "Name": "ArcControlAssist",
+            "Id": 29912,
+            "CPU": 1.8125
+          },
+          {
+            "Name": "ArcControlService",
+            "Id": 4628,
+            "CPU": null
+          },
+          {
+            "Name": "audiodg",
+            "Id": 4076,
+            "CPU": 233.421875
+          },
+          {
+            "Name": "backgroundTaskHost",
+            "Id": 15728,
+            "CPU": 0.0625
+          },
+          {
+            "Name": "BingSvc",
+            "Id": 36968,
+            "CPU": 65.96875
+          },
+          {
+            "Name": "BraveCrashHandler",
+            "Id": 14328,
+            "CPU": null
+          },
+          {
+            "Name": "BraveCrashHandler64",
+            "Id": 7276,
+            "CPU": null
+          },
+          {
+            "Name": "Canva",
+            "Id": 15748,
+            "CPU": 0.171875
+          },
+          {
+            "Name": "Canva",
+            "Id": 16472,
+            "CPU": 0.359375
+          },
+          {
+            "Name": "CastSrv",
+            "Id": 21008,
+            "CPU": 1.453125
+          },
+          {
+            "Name": "ChatGPT",
+            "Id": 3664,
+            "CPU": 6.828125
+          },
+          {
+            "Name": "ChatGPT",
+            "Id": 14524,
+            "CPU": 3.828125
+          },
+          {
+            "Name": "ChatGPT",
+            "Id": 18696,
+            "CPU": 0.421875
+          },
+          {
+            "Name": "ChatGPT",
+            "Id": 24112,
+            "CPU": 34.8125
+          },
+          {
+            "Name": "ChatGPT",
+            "Id": 31708,
+            "CPU": 35.09375
+          },
+          {
+            "Name": "chrome",
+            "Id": 1664,
+            "CPU": 0.15625
+          },
+          {
+            "Name": "chrome",
+            "Id": 8908,
+            "CPU": 0.796875
+          },
+          {
+            "Name": "chrome",
+            "Id": 10928,
+            "CPU": 1.421875
+          },
+          {
+            "Name": "chrome",
+            "Id": 11252,
+            "CPU": 1.109375
+          },
+          {
+            "Name": "chrome",
+            "Id": 11632,
+            "CPU": 8.234375
+          },
+          {
+            "Name": "chrome",
+            "Id": 12368,
+            "CPU": 1.390625
+          },
+          {
+            "Name": "chrome",
+            "Id": 14020,
+            "CPU": 7.890625
+          },
+          {
+            "Name": "chrome",
+            "Id": 14172,
+            "CPU": 0.140625
+          },
+          {
+            "Name": "chrome",
+            "Id": 14432,
+            "CPU": 4.34375
+          },
+          {
+            "Name": "chrome",
+            "Id": 16324,
+            "CPU": 1.25
+          },
+          {
+            "Name": "chrome",
+            "Id": 18288,
+            "CPU": 0.328125
+          },
+          {
+            "Name": "chrome",
+            "Id": 19284,
+            "CPU": 4.484375
+          },
+          {
+            "Name": "chrome",
+            "Id": 19812,
+            "CPU": 29.171875
+          },
+          {
+            "Name": "chrome",
+            "Id": 22072,
+            "CPU": 0.328125
+          },
+          {
+            "Name": "chrome",
+            "Id": 22724,
+            "CPU": 14.921875
+          },
+          {
+            "Name": "chrome",
+            "Id": 22776,
+            "CPU": 0.140625
+          },
+          {
+            "Name": "chrome",
+            "Id": 22900,
+            "CPU": 30.203125
+          },
+          {
+            "Name": "chrome",
+            "Id": 23196,
+            "CPU": 0.25
+          },
+          {
+            "Name": "chrome",
+            "Id": 24848,
+            "CPU": 29.140625
+          },
+          {
+            "Name": "chrome",
+            "Id": 27716,
+            "CPU": 382.921875
+          },
+          {
+            "Name": "chrome",
+            "Id": 29936,
+            "CPU": 83.515625
+          },
+          {
+            "Name": "chrome",
+            "Id": 29996,
+            "CPU": 0.125
+          },
+          {
+            "Name": "chrome",
+            "Id": 31668,
+            "CPU": 7.71875
+          },
+          {
+            "Name": "chrome",
+            "Id": 31892,
+            "CPU": 1.34375
+          },
+          {
+            "Name": "chrome",
+            "Id": 31964,
+            "CPU": 0.40625
+          },
+          {
+            "Name": "chrome",
+            "Id": 32308,
+            "CPU": 342.328125
+          },
+          {
+            "Name": "chrome",
+            "Id": 32324,
+            "CPU": 1.890625
+          },
+          {
+            "Name": "chrome",
+            "Id": 33440,
+            "CPU": 0.15625
+          },
+          {
+            "Name": "chrome",
+            "Id": 34060,
+            "CPU": 23.859375
+          },
+          {
+            "Name": "chrome",
+            "Id": 34368,
+            "CPU": 8.046875
+          },
+          {
+            "Name": "chrome",
+            "Id": 35244,
+            "CPU": 0.125
+          },
+          {
+            "Name": "chrome",
+            "Id": 37280,
+            "CPU": 56.453125
+          },
+          {
+            "Name": "claude",
+            "Id": 456,
+            "CPU": 231.359375
+          },
+          {
+            "Name": "claude",
+            "Id": 3448,
+            "CPU": 1.078125
+          },
+          {
+            "Name": "claude",
+            "Id": 5976,
+            "CPU": 41.140625
+          },
+          {
+            "Name": "claude",
+            "Id": 11784,
+            "CPU": 1.328125
+          },
+          {
+            "Name": "claude",
+            "Id": 12560,
+            "CPU": 50.703125
+          },
+          {
+            "Name": "claude",
+            "Id": 16936,
+            "CPU": 4.546875
+          },
+          {
+            "Name": "claude",
+            "Id": 17940,
+            "CPU": 5.21875
+          },
+          {
+            "Name": "claude",
+            "Id": 18996,
+            "CPU": 0.421875
+          },
+          {
+            "Name": "claude",
+            "Id": 31636,
+            "CPU": 0.09375
+          },
+          {
+            "Name": "cmd",
+            "Id": 2088,
+            "CPU": 0.015625
+          },
+          {
+            "Name": "cmd",
+            "Id": 12616,
+            "CPU": 0.015625
+          },
+          {
+            "Name": "cmd",
+            "Id": 25788,
+            "CPU": 0.015625
+          },
+          {
+            "Name": "cmd",
+            "Id": 26364,
+            "CPU": 0.03125
+          },
+          {
+            "Name": "cmd",
+            "Id": 26392,
+            "CPU": 0.03125
+          },
+          {
+            "Name": "cmd",
+            "Id": 33724,
+            "CPU": 0.015625
+          },
+          {
+            "Name": "conhost",
+            "Id": 10260,
+            "CPU": null
+          },
+          {
+            "Name": "conhost",
+            "Id": 11852,
+            "CPU": 0.421875
+          },
+          {
+            "Name": "conhost",
+            "Id": 12440,
+            "CPU": 0.109375
+          },
+          {
+            "Name": "conhost",
+            "Id": 12676,
+            "CPU": 0.03125
+          },
+          {
+            "Name": "conhost",
+            "Id": 17476,
+            "CPU": 0.59375
+          },
+          {
+            "Name": "conhost",
+            "Id": 18564,
+            "CPU": 0.078125
+          },
+          {
+            "Name": "conhost",
+            "Id": 19096,
+            "CPU": 0.015625
+          },
+          {
+            "Name": "conhost",
+            "Id": 23256,
+            "CPU": 0.015625
+          },
+          {
+            "Name": "conhost",
+            "Id": 34436,
+            "CPU": null
+          },
+          {
+            "Name": "conhost",
+            "Id": 37076,
+            "CPU": 0.21875
+          },
+          {
+            "Name": "Copilot",
+            "Id": 28012,
+            "CPU": 22.4375
+          },
+          {
+            "Name": "crashpad_handler",
+            "Id": 7200,
+            "CPU": null
+          },
+          {
+            "Name": "crashpad_handler",
+            "Id": 8200,
+            "CPU": null
+          },
+          {
+            "Name": "CrossDeviceResume",
+            "Id": 9264,
+            "CPU": 0.828125
+          },
+          {
+            "Name": "CrossDeviceService",
+            "Id": 19012,
+            "CPU": 5.59375
+          },
+          {
+            "Name": "csrss",
+            "Id": 1268,
+            "CPU": null
+          },
+          {
+            "Name": "csrss",
+            "Id": 34524,
+            "CPU": null
+          },
+          {
+            "Name": "ctfmon",
+            "Id": 18644,
+            "CPU": 34.484375
+          },
+          {
+            "Name": "dasHost",
+            "Id": 5644,
+            "CPU": null
+          },
+          {
+            "Name": "DataExchangeHost",
+            "Id": 22840,
+            "CPU": 0.53125
+          },
+          {
+            "Name": "DiagsCap",
+            "Id": 3704,
+            "CPU": null
+          },
+          {
+            "Name": "DSAService",
+            "Id": 4580,
+            "CPU": null
+          },
+          {
+            "Name": "DSAUpdateService",
+            "Id": 4708,
+            "CPU": null
+          },
+          {
+            "Name": "dwm",
+            "Id": 27304,
+            "CPU": null
+          },
+          {
+            "Name": "esbuild",
+            "Id": 29072,
+            "CPU": 0.359375
+          },
+          {
+            "Name": "esrv",
+            "Id": 32388,
+            "CPU": null
+          },
+          {
+            "Name": "esrv_svc",
+            "Id": 13624,
+            "CPU": null
+          },
+          {
+            "Name": "ETDCtrl",
+            "Id": 15376,
+            "CPU": 0.265625
+          },
+          {
+            "Name": "ETDService",
+            "Id": 4684,
+            "CPU": null
+          },
+          {
+            "Name": "explorer",
+            "Id": 36884,
+            "CPU": 218.8125
+          },
+          {
+            "Name": "FileCoAuth",
+            "Id": 37364,
+            "CPU": 1.140625
+          },
+          {
+            "Name": "fontdrvhost",
+            "Id": 1712,
+            "CPU": null
+          },
+          {
+            "Name": "fontdrvhost",
+            "Id": 6580,
+            "CPU": null
+          },
+          {
+            "Name": "FxSound",
+            "Id": 1984,
+            "CPU": 291.65625
+          },
+          {
+            "Name": "gamingservices",
+            "Id": 8896,
+            "CPU": null
+          },
+          {
+            "Name": "gamingservicesnet",
+            "Id": 8920,
+            "CPU": null
+          },
+          {
+            "Name": "GooglePlayGamesServices",
+            "Id": 4644,
+            "CPU": null
+          },
+          {
+            "Name": "helper",
+            "Id": 32564,
+            "CPU": 10.4375
+          },
+          {
+            "Name": "Idle",
+            "Id": 0,
+            "CPU": null
+          },
+          {
+            "Name": "IGCC",
+            "Id": 14992,
+            "CPU": 0.453125
+          },
+          {
+            "Name": "IGCCTray",
+            "Id": 31976,
+            "CPU": 5.484375
+          },
+          {
+            "Name": "IntelAudioService",
+            "Id": 4616,
+            "CPU": null
+          },
+          {
+            "Name": "IntelCpHDCPSvc",
+            "Id": 2480,
+            "CPU": null
+          },
+          {
+            "Name": "IntelGraphicsSoftware.Service",
+            "Id": 6268,
+            "CPU": null
+          },
+          {
+            "Name": "IntelSoftwareAssetManagerService",
+            "Id": 21080,
+            "CPU": null
+          },
+          {
+            "Name": "IntelSoftwareAssetManagerService",
+            "Id": 23576,
+            "CPU": null
+          },
+          {
+            "Name": "ipf_helper",
+            "Id": 35160,
+            "CPU": 34.234375
+          },
+          {
+            "Name": "ipf_uf",
+            "Id": 4668,
+            "CPU": null
+          },
+          {
+            "Name": "jhi_service",
+            "Id": 4676,
+            "CPU": null
+          },
+          {
+            "Name": "language_server_windows_x64",
+            "Id": 11556,
+            "CPU": 1301.171875
+          },
+          {
+            "Name": "language_server_windows_x64",
+            "Id": 13352,
+            "CPU": 524.78125
+          },
+          {
+            "Name": "LinkedIn",
+            "Id": 22884,
+            "CPU": 17.546875
+          },
+          {
+            "Name": "LsaIso",
+            "Id": 1476,
+            "CPU": null
+          },
+          {
+            "Name": "lsass",
+            "Id": 1484,
+            "CPU": null
+          },
+          {
+            "Name": "Memory Compression",
+            "Id": 3564,
+            "CPU": null
+          },
+          {
+            "Name": "MicrosoftStartFeedProvider",
+            "Id": 13324,
+            "CPU": 4.453125
+          },
+          {
+            "Name": "MpDefenderCoreService",
+            "Id": 4716,
+            "CPU": null
+          },
+          {
+            "Name": "msedge",
+            "Id": 1532,
+            "CPU": 2.015625
+          },
+          {
+            "Name": "msedge",
+            "Id": 4488,
+            "CPU": 4.859375
+          },
+          {
+            "Name": "msedge",
+            "Id": 5876,
+            "CPU": 0.046875
+          },
+          {
+            "Name": "msedge",
+            "Id": 14136,
+            "CPU": 33.359375
+          },
+          {
+            "Name": "msedge",
+            "Id": 15232,
+            "CPU": 0.171875
+          },
+          {
+            "Name": "msedge",
+            "Id": 20264,
+            "CPU": 0.125
+          },
+          {
+            "Name": "msedge",
+            "Id": 21640,
+            "CPU": 0.109375
+          },
+          {
+            "Name": "msedge",
+            "Id": 23216,
+            "CPU": 0.03125
+          },
+          {
+            "Name": "msedge",
+            "Id": 27568,
+            "CPU": 11.53125
+          },
+          {
+            "Name": "msedge",
+            "Id": 29876,
+            "CPU": 1
+          },
+          {
+            "Name": "msedge",
+            "Id": 32212,
+            "CPU": 0.21875
+          },
+          {
+            "Name": "msedge",
+            "Id": 32804,
+            "CPU": 0.1875
+          },
+          {
+            "Name": "msedgewebview2",
+            "Id": 1408,
+            "CPU": 0.203125
+          },
+          {
+            "Name": "msedgewebview2",
+            "Id": 2904,
+            "CPU": 5.234375
+          },
+          {
+            "Name": "msedgewebview2",
+            "Id": 2968,
+            "CPU": 314.328125
+          },
+          {
+            "Name": "msedgewebview2",
+            "Id": 3116,
+            "CPU": 0.34375
+          },
+          {
+            "Name": "msedgewebview2",
+            "Id": 3912,
+            "CPU": 1.765625
+          },
+          {
+            "Name": "msedgewebview2",
+            "Id": 4928,
+            "CPU": 22.828125
+          },
+          {
+            "Name": "msedgewebview2",
+            "Id": 5404,
+            "CPU": 1
+          },
+          {
+            "Name": "msedgewebview2",
+            "Id": 5948,
+            "CPU": 0.140625
+          },
+          {
+            "Name": "msedgewebview2",
+            "Id": 10244,
+            "CPU": 1.359375
+          },
+          {
+            "Name": "msedgewebview2",
+            "Id": 11596,
+            "CPU": 0.953125
+          },
+          {
+            "Name": "msedgewebview2",
+            "Id": 12312,
+            "CPU": 0.71875
+          },
+          {
+            "Name": "msedgewebview2",
+            "Id": 12584,
+            "CPU": 0.734375
+          },
+          {
+            "Name": "msedgewebview2",
+            "Id": 12916,
+            "CPU": 0.234375
+          },
+          {
+            "Name": "msedgewebview2",
+            "Id": 14388,
+            "CPU": 1.546875
+          },
+          {
+            "Name": "msedgewebview2",
+            "Id": 14408,
+            "CPU": 0.609375
+          },
+          {
+            "Name": "msedgewebview2",
+            "Id": 14600,
+            "CPU": 0.078125
+          },
+          {
+            "Name": "msedgewebview2",
+            "Id": 15404,
+            "CPU": 0.359375
+          },
+          {
+            "Name": "msedgewebview2",
+            "Id": 15788,
+            "CPU": 1.8125
+          },
+          {
+            "Name": "msedgewebview2",
+            "Id": 16404,
+            "CPU": 0.65625
+          },
+          {
+            "Name": "msedgewebview2",
+            "Id": 16808,
+            "CPU": 1.703125
+          },
+          {
+            "Name": "msedgewebview2",
+            "Id": 17008,
+            "CPU": 0.203125
+          },
+          {
+            "Name": "msedgewebview2",
+            "Id": 17712,
+            "CPU": 0.125
+          },
+          {
+            "Name": "msedgewebview2",
+            "Id": 18004,
+            "CPU": 46.203125
+          },
+          {
+            "Name": "msedgewebview2",
+            "Id": 18472,
+            "CPU": 0.390625
+          },
+          {
+            "Name": "msedgewebview2",
+            "Id": 18980,
+            "CPU": 20.765625
+          },
+          {
+            "Name": "msedgewebview2",
+            "Id": 20168,
+            "CPU": 175.125
+          },
+          {
+            "Name": "msedgewebview2",
+            "Id": 20976,
+            "CPU": 81.625
+          },
+          {
+            "Name": "msedgewebview2",
+            "Id": 21180,
+            "CPU": 15.546875
+          },
+          {
+            "Name": "msedgewebview2",
+            "Id": 22856,
+            "CPU": 5.625
+          },
+          {
+            "Name": "msedgewebview2",
+            "Id": 22980,
+            "CPU": 0.578125
+          },
+          {
+            "Name": "msedgewebview2",
+            "Id": 24116,
+            "CPU": 1.8125
+          },
+          {
+            "Name": "msedgewebview2",
+            "Id": 25512,
+            "CPU": 14.4375
+          },
+          {
+            "Name": "msedgewebview2",
+            "Id": 25516,
+            "CPU": 7.90625
+          },
+          {
+            "Name": "msedgewebview2",
+            "Id": 26252,
+            "CPU": 1
+          },
+          {
+            "Name": "msedgewebview2",
+            "Id": 26256,
+            "CPU": 0.578125
+          },
+          {
+            "Name": "msedgewebview2",
+            "Id": 26528,
+            "CPU": 1.5
+          },
+          {
+            "Name": "msedgewebview2",
+            "Id": 27848,
+            "CPU": 135.859375
+          },
+          {
+            "Name": "msedgewebview2",
+            "Id": 28004,
+            "CPU": 24.296875
+          },
+          {
+            "Name": "msedgewebview2",
+            "Id": 28132,
+            "CPU": 0.625
+          },
+          {
+            "Name": "msedgewebview2",
+            "Id": 28916,
+            "CPU": 21.984375
+          },
+          {
+            "Name": "msedgewebview2",
+            "Id": 30112,
+            "CPU": 1.390625
+          },
+          {
+            "Name": "msedgewebview2",
+            "Id": 30388,
+            "CPU": 3.90625
+          },
+          {
+            "Name": "msedgewebview2",
+            "Id": 31464,
+            "CPU": 0.8125
+          },
+          {
+            "Name": "msedgewebview2",
+            "Id": 31704,
+            "CPU": 2.1875
+          },
+          {
+            "Name": "msedgewebview2",
+            "Id": 32580,
+            "CPU": 17.453125
+          },
+          {
+            "Name": "msedgewebview2",
+            "Id": 32640,
+            "CPU": 25.28125
+          },
+          {
+            "Name": "msedgewebview2",
+            "Id": 33408,
+            "CPU": 0.140625
+          },
+          {
+            "Name": "MsMpEng",
+            "Id": 5040,
+            "CPU": null
+          },
+          {
+            "Name": "NetworkCap",
+            "Id": 3736,
+            "CPU": null
+          },
+          {
+            "Name": "NgcIso",
+            "Id": 11652,
+            "CPU": null
+          },
+          {
+            "Name": "NisSrv",
+            "Id": 16460,
+            "CPU": null
+          },
+          {
+            "Name": "node",
+            "Id": 9896,
+            "CPU": 0.375
+          },
+          {
+            "Name": "node",
+            "Id": 10972,
+            "CPU": 0.1875
+          },
+          {
+            "Name": "node",
+            "Id": 15148,
+            "CPU": 4.265625
+          },
+          {
+            "Name": "node",
+            "Id": 16612,
+            "CPU": 3.40625
+          },
+          {
+            "Name": "node",
+            "Id": 17472,
+            "CPU": 0.15625
+          },
+          {
+            "Name": "node",
+            "Id": 27388,
+            "CPU": 0.1875
+          },
+          {
+            "Name": "node",
+            "Id": 32700,
+            "CPU": 0.203125
+          },
+          {
+            "Name": "Notepad",
+            "Id": 13000,
+            "CPU": 0.765625
+          },
+          {
+            "Name": "Notepad",
+            "Id": 23372,
+            "CPU": 0.171875
+          },
+          {
+            "Name": "Notepad",
+            "Id": 35748,
+            "CPU": 10.515625
+          },
+          {
+            "Name": "Notion",
+            "Id": 10496,
+            "CPU": 1.09375
+          },
+          {
+            "Name": "Notion",
+            "Id": 14132,
+            "CPU": 9.921875
+          },
+          {
+            "Name": "Notion",
+            "Id": 15212,
+            "CPU": 2.90625
+          },
+          {
+            "Name": "Notion",
+            "Id": 15504,
+            "CPU": 138.734375
+          },
+          {
+            "Name": "Notion",
+            "Id": 15900,
+            "CPU": 90.59375
+          },
+          {
+            "Name": "Notion",
+            "Id": 20156,
+            "CPU": 31.484375
+          },
+          {
+            "Name": "Notion",
+            "Id": 27168,
+            "CPU": 0.546875
+          },
+          {
+            "Name": "Notion",
+            "Id": 35296,
+            "CPU": 98.78125
+          },
+          {
+            "Name": "nvcontainer",
+            "Id": 4864,
+            "CPU": null
+          },
+          {
+            "Name": "nvcontainer",
+            "Id": 14064,
+            "CPU": null
+          },
+          {
+            "Name": "nvcontainer",
+            "Id": 22360,
+            "CPU": 9.5625
+          },
+          {
+            "Name": "nvcontainer",
+            "Id": 32048,
+            "CPU": 33.46875
+          },
+          {
+            "Name": "NVDisplay.Container",
+            "Id": 3112,
+            "CPU": null
+          },
+          {
+            "Name": "NVDisplay.Container",
+            "Id": 3228,
+            "CPU": null
+          },
+          {
+            "Name": "NVIDIA Overlay",
+            "Id": 864,
+            "CPU": 1.3125
+          },
+          {
+            "Name": "NVIDIA Overlay",
+            "Id": 5128,
+            "CPU": 0.3125
+          },
+          {
+            "Name": "NVIDIA Overlay",
+            "Id": 27128,
+            "CPU": 4.828125
+          },
+          {
+            "Name": "NVIDIA Overlay",
+            "Id": 32364,
+            "CPU": 11.828125
+          },
+          {
+            "Name": "NVIDIA Overlay",
+            "Id": 35612,
+            "CPU": 0.703125
+          },
+          {
+            "Name": "nvsphelper64",
+            "Id": 31768,
+            "CPU": 42.21875
+          },
+          {
+            "Name": "ollama",
+            "Id": 25696,
+            "CPU": 0.9375
+          },
+          {
+            "Name": "ollama app",
+            "Id": 36888,
+            "CPU": 29.203125
+          },
+          {
+            "Name": "OmenCap",
+            "Id": 3136,
+            "CPU": null
+          },
+          {
+            "Name": "OmenCommandCenterBackground",
+            "Id": 20076,
+            "CPU": 558.234375
+          },
+          {
+            "Name": "OmenInstallMonitor",
+            "Id": 2824,
+            "CPU": 4.4375
+          },
+          {
+            "Name": "OneDrive",
+            "Id": 29940,
+            "CPU": 10.046875
+          },
+          {
+            "Name": "OverlayHelper",
+            "Id": 35476,
+            "CPU": 5.125
+          },
+          {
+            "Name": "PhoneExperienceHost",
+            "Id": 26840,
+            "CPU": 6.59375
+          },
+          {
+            "Name": "powershell",
+            "Id": 448,
+            "CPU": 0.265625
+          },
+          {
+            "Name": "powershell",
+            "Id": 4520,
+            "CPU": 0.40625
+          },
+          {
+            "Name": "powershell",
+            "Id": 19232,
+            "CPU": 2.984375
+          },
+          {
+            "Name": "powershell",
+            "Id": 21060,
+            "CPU": 0.390625
+          },
+          {
+            "Name": "powershell",
+            "Id": 24436,
+            "CPU": 2.59375
+          },
+          {
+            "Name": "powershell",
+            "Id": 33052,
+            "CPU": 2.75
+          },
+          {
+            "Name": "powershell",
+            "Id": 36736,
+            "CPU": 5
+          },
+          {
+            "Name": "PresentMonService",
+            "Id": 4980,
+            "CPU": null
+          },
+          {
+            "Name": "QuickLook",
+            "Id": 14544,
+            "CPU": 7.25
+          },
+          {
+            "Name": "Registry",
+            "Id": 280,
+            "CPU": null
+          },
+          {
+            "Name": "remoting_host",
+            "Id": 4572,
+            "CPU": null
+          },
+          {
+            "Name": "remoting_host",
+            "Id": 6104,
+            "CPU": 4.796875
+          },
+          {
+            "Name": "RiotClientCrashHandler",
+            "Id": 4972,
+            "CPU": 0.09375
+          },
+          {
+            "Name": "RiotClientServices",
+            "Id": 10428,
+            "CPU": 52.21875
+          },
+          {
+            "Name": "RtkAudUService64",
+            "Id": 4788,
+            "CPU": null
+          },
+          {
+            "Name": "RtkAudUService64",
+            "Id": 13556,
+            "CPU": null
+          },
+          {
+            "Name": "RtkAudUService64",
+            "Id": 24520,
+            "CPU": 7.328125
+          },
+          {
+            "Name": "RuntimeBroker",
+            "Id": 8992,
+            "CPU": 0.1875
+          },
+          {
+            "Name": "RuntimeBroker",
+            "Id": 9156,
+            "CPU": 2.515625
+          },
+          {
+            "Name": "RuntimeBroker",
+            "Id": 14664,
+            "CPU": 2.125
+          },
+          {
+            "Name": "RuntimeBroker",
+            "Id": 18744,
+            "CPU": 0.015625
+          },
+          {
+            "Name": "RuntimeBroker",
+            "Id": 19564,
+            "CPU": 0.1875
+          },
+          {
+            "Name": "RuntimeBroker",
+            "Id": 29780,
+            "CPU": 3.84375
+          },
+          {
+            "Name": "RuntimeBroker",
+            "Id": 35900,
+            "CPU": 0.1875
+          },
+          {
+            "Name": "SearchFilterHost",
+            "Id": 6328,
+            "CPU": null
+          },
+          {
+            "Name": "SearchFilterHost",
+            "Id": 6936,
+            "CPU": null
+          },
+          {
+            "Name": "SearchHost",
+            "Id": 11216,
+            "CPU": 6.703125
+          },
+          {
+            "Name": "SearchIndexer",
+            "Id": 11396,
+            "CPU": null
+          },
+          {
+            "Name": "SearchProtocolHost",
+            "Id": 23532,
+            "CPU": null
+          },
+          {
+            "Name": "SECOCL64",
+            "Id": 17944,
+            "CPU": 1.171875
+          },
+          {
+            "Name": "SECOMN64",
+            "Id": 4852,
+            "CPU": null
+          },
+          {
+            "Name": "Secure System",
+            "Id": 236,
+            "CPU": null
+          },
+          {
+            "Name": "SecurityHealthService",
+            "Id": 18844,
+            "CPU": null
+          },
+          {
+            "Name": "SecurityHealthSystray",
+            "Id": 29916,
+            "CPU": 0.1875
+          },
+          {
+            "Name": "services",
+            "Id": 1456,
+            "CPU": null
+          },
+          {
+            "Name": "ShellExperienceHost",
+            "Id": 13660,
+            "CPU": 18.40625
+          },
+          {
+            "Name": "ShellHost",
+            "Id": 36416,
+            "CPU": 0.59375
+          },
+          {
+            "Name": "sihost",
+            "Id": 26380,
+            "CPU": 22.015625
+          },
+          {
+            "Name": "slack",
+            "Id": 2708,
+            "CPU": 8.296875
+          },
+          {
+            "Name": "slack",
+            "Id": 15992,
+            "CPU": 0.359375
+          },
+          {
+            "Name": "slack",
+            "Id": 18808,
+            "CPU": 48.5
+          },
+          {
+            "Name": "slack",
+            "Id": 26084,
+            "CPU": 1.203125
+          },
+          {
+            "Name": "slack",
+            "Id": 26764,
+            "CPU": 1.234375
+          },
+          {
+            "Name": "slack",
+            "Id": 31140,
+            "CPU": 46.734375
+          },
+          {
+            "Name": "slack",
+            "Id": 35856,
+            "CPU": 0.921875
+          },
+          {
+            "Name": "smss",
+            "Id": 884,
+            "CPU": null
+          },
+          {
+            "Name": "spacedeskService",
+            "Id": 4920,
+            "CPU": null
+          },
+          {
+            "Name": "spacedeskServiceTray",
+            "Id": 35544,
+            "CPU": 0.046875
+          },
+          {
+            "Name": "spoolsv",
+            "Id": 4196,
+            "CPU": null
+          },
+          {
+            "Name": "StartMenuExperienceHost",
+            "Id": 34272,
+            "CPU": 8.40625
+          },
+          {
+            "Name": "StoreDesktopExtension",
+            "Id": 14668,
+            "CPU": 0.203125
+          },
+          {
+            "Name": "SurSvc",
+            "Id": 4936,
+            "CPU": null
+          },
+          {
+            "Name": "svchost",
+            "Id": 516,
+            "CPU": 3.421875
+          },
+          {
+            "Name": "svchost",
+            "Id": 1156,
+            "CPU": null
+          },
+          {
+            "Name": "svchost",
+            "Id": 1272,
+            "CPU": null
+          },
+          {
+            "Name": "svchost",
+            "Id": 1376,
+            "CPU": 11.515625
+          },
+          {
+            "Name": "svchost",
+            "Id": 1512,
+            "CPU": null
+          },
+          {
+            "Name": "svchost",
+            "Id": 1676,
+            "CPU": null
+          },
+          {
+            "Name": "svchost",
+            "Id": 1852,
+            "CPU": null
+          },
+          {
+            "Name": "svchost",
+            "Id": 1896,
+            "CPU": null
+          },
+          {
+            "Name": "svchost",
+            "Id": 1944,
+            "CPU": null
+          },
+          {
+            "Name": "svchost",
+            "Id": 2076,
+            "CPU": null
+          },
+          {
+            "Name": "svchost",
+            "Id": 2212,
+            "CPU": null
+          },
+          {
+            "Name": "svchost",
+            "Id": 2252,
+            "CPU": null
+          },
+          {
+            "Name": "svchost",
+            "Id": 2292,
+            "CPU": null
+          },
+          {
+            "Name": "svchost",
+            "Id": 2300,
+            "CPU": null
+          },
+          {
+            "Name": "svchost",
+            "Id": 2308,
+            "CPU": null
+          },
+          {
+            "Name": "svchost",
+            "Id": 2320,
+            "CPU": null
+          },
+          {
+            "Name": "svchost",
+            "Id": 2492,
+            "CPU": null
+          },
+          {
+            "Name": "svchost",
+            "Id": 2500,
+            "CPU": null
+          },
+          {
+            "Name": "svchost",
+            "Id": 2552,
+            "CPU": null
+          },
+          {
+            "Name": "svchost",
+            "Id": 2580,
+            "CPU": null
+          },
+          {
+            "Name": "svchost",
+            "Id": 2648,
+            "CPU": null
+          },
+          {
+            "Name": "svchost",
+            "Id": 2652,
+            "CPU": null
+          },
+          {
+            "Name": "svchost",
+            "Id": 2832,
+            "CPU": null
+          },
+          {
+            "Name": "svchost",
+            "Id": 2980,
+            "CPU": null
+          },
+          {
+            "Name": "svchost",
+            "Id": 3236,
+            "CPU": null
+          },
+          {
+            "Name": "svchost",
+            "Id": 3264,
+            "CPU": null
+          },
+          {
+            "Name": "svchost",
+            "Id": 3320,
+            "CPU": null
+          },
+          {
+            "Name": "svchost",
+            "Id": 3388,
+            "CPU": null
+          },
+          {
+            "Name": "svchost",
+            "Id": 3396,
+            "CPU": null
+          },
+          {
+            "Name": "svchost",
+            "Id": 3408,
+            "CPU": null
+          },
+          {
+            "Name": "svchost",
+            "Id": 3628,
+            "CPU": null
+          },
+          {
+            "Name": "svchost",
+            "Id": 3696,
+            "CPU": null
+          },
+          {
+            "Name": "svchost",
+            "Id": 3720,
+            "CPU": null
+          },
+          {
+            "Name": "svchost",
+            "Id": 3812,
+            "CPU": null
+          },
+          {
+            "Name": "svchost",
+            "Id": 3836,
+            "CPU": null
+          },
+          {
+            "Name": "svchost",
+            "Id": 4020,
+            "CPU": null
+          },
+          {
+            "Name": "svchost",
+            "Id": 4084,
+            "CPU": null
+          },
+          {
+            "Name": "svchost",
+            "Id": 4124,
+            "CPU": null
+          },
+          {
+            "Name": "svchost",
+            "Id": 4232,
+            "CPU": null
+          },
+          {
+            "Name": "svchost",
+            "Id": 4320,
+            "CPU": 0.125
+          },
+          {
+            "Name": "svchost",
+            "Id": 4336,
+            "CPU": null
+          },
+          {
+            "Name": "svchost",
+            "Id": 4404,
+            "CPU": null
+          },
+          {
+            "Name": "svchost",
+            "Id": 4592,
+            "CPU": null
+          },
+          {
+            "Name": "svchost",
+            "Id": 4600,
+            "CPU": null
+          },
+          {
+            "Name": "svchost",
+            "Id": 4608,
+            "CPU": null
+          },
+          {
+            "Name": "svchost",
+            "Id": 4636,
+            "CPU": null
+          },
+          {
+            "Name": "svchost",
+            "Id": 4660,
+            "CPU": null
+          },
+          {
+            "Name": "svchost",
+            "Id": 4880,
+            "CPU": null
+          },
+          {
+            "Name": "svchost",
+            "Id": 5020,
+            "CPU": null
+          },
+          {
+            "Name": "svchost",
+            "Id": 5096,
+            "CPU": null
+          },
+          {
+            "Name": "svchost",
+            "Id": 5940,
+            "CPU": null
+          },
+          {
+            "Name": "svchost",
+            "Id": 6276,
+            "CPU": null
+          },
+          {
+            "Name": "svchost",
+            "Id": 6332,
+            "CPU": null
+          },
+          {
+            "Name": "svchost",
+            "Id": 6404,
+            "CPU": 8.21875
+          },
+          {
+            "Name": "svchost",
+            "Id": 6712,
+            "CPU": null
+          },
+          {
+            "Name": "svchost",
+            "Id": 6724,
+            "CPU": null
+          },
+          {
+            "Name": "svchost",
+            "Id": 7252,
+            "CPU": null
+          },
+          {
+            "Name": "svchost",
+            "Id": 8280,
+            "CPU": null
+          },
+          {
+            "Name": "svchost",
+            "Id": 8348,
+            "CPU": null
+          },
+          {
+            "Name": "svchost",
+            "Id": 8360,
+            "CPU": null
+          },
+          {
+            "Name": "svchost",
+            "Id": 8956,
+            "CPU": null
+          },
+          {
+            "Name": "svchost",
+            "Id": 9636,
+            "CPU": null
+          },
+          {
+            "Name": "svchost",
+            "Id": 10192,
+            "CPU": null
+          },
+          {
+            "Name": "svchost",
+            "Id": 10560,
+            "CPU": null
+          },
+          {
+            "Name": "svchost",
+            "Id": 10700,
+            "CPU": null
+          },
+          {
+            "Name": "svchost",
+            "Id": 10764,
+            "CPU": null
+          },
+          {
+            "Name": "svchost",
+            "Id": 10984,
+            "CPU": null
+          },
+          {
+            "Name": "svchost",
+            "Id": 11028,
+            "CPU": null
+          },
+          {
+            "Name": "svchost",
+            "Id": 11420,
+            "CPU": null
+          },
+          {
+            "Name": "svchost",
+            "Id": 11572,
+            "CPU": null
+          },
+          {
+            "Name": "svchost",
+            "Id": 11692,
+            "CPU": null
+          },
+          {
+            "Name": "svchost",
+            "Id": 12940,
+            "CPU": null
+          },
+          {
+            "Name": "svchost",
+            "Id": 13116,
+            "CPU": null
+          },
+          {
+            "Name": "svchost",
+            "Id": 13332,
+            "CPU": null
+          },
+          {
+            "Name": "svchost",
+            "Id": 14868,
+            "CPU": 0.265625
+          },
+          {
+            "Name": "svchost",
+            "Id": 15128,
+            "CPU": null
+          },
+          {
+            "Name": "svchost",
+            "Id": 16144,
+            "CPU": null
+          },
+          {
+            "Name": "svchost",
+            "Id": 16548,
+            "CPU": null
+          },
+          {
+            "Name": "svchost",
+            "Id": 18496,
+            "CPU": null
+          },
+          {
+            "Name": "svchost",
+            "Id": 18580,
+            "CPU": 0.03125
+          },
+          {
+            "Name": "svchost",
+            "Id": 18880,
+            "CPU": null
+          },
+          {
+            "Name": "svchost",
+            "Id": 20968,
+            "CPU": null
+          },
+          {
+            "Name": "svchost",
+            "Id": 23036,
+            "CPU": null
+          },
+          {
+            "Name": "svchost",
+            "Id": 23488,
+            "CPU": 1.03125
+          },
+          {
+            "Name": "svchost",
+            "Id": 30992,
+            "CPU": null
+          },
+          {
+            "Name": "svchost",
+            "Id": 35524,
+            "CPU": 0.40625
+          },
+          {
+            "Name": "svchost",
+            "Id": 35904,
+            "CPU": null
+          },
+          {
+            "Name": "svchost",
+            "Id": 35908,
+            "CPU": null
+          },
+          {
+            "Name": "SysInfoCap",
+            "Id": 3728,
+            "CPU": null
+          },
+          {
+            "Name": "System",
+            "Id": 4,
+            "CPU": null
+          },
+          {
+            "Name": "SystemOptimizer",
+            "Id": 15940,
+            "CPU": 8.90625
+          },
+          {
+            "Name": "SystemSettings",
+            "Id": 34544,
+            "CPU": 6.421875
+          },
+          {
+            "Name": "taskhostw",
+            "Id": 35472,
+            "CPU": 4.15625
+          },
+          {
+            "Name": "TextInputHost",
+            "Id": 34548,
+            "CPU": 50.390625
+          },
+          {
+            "Name": "unsecapp",
+            "Id": 6620,
+            "CPU": null
+          },
+          {
+            "Name": "unsecapp",
+            "Id": 29040,
+            "CPU": 0.234375
+          },
+          {
+            "Name": "UserOOBEBroker",
+            "Id": 25148,
+            "CPU": 0.140625
+          },
+          {
+            "Name": "uTorrent",
+            "Id": 36488,
+            "CPU": 96.828125
+          },
+          {
+            "Name": "utorrentie",
+            "Id": 23172,
+            "CPU": 8
+          },
+          {
+            "Name": "utorrentie",
+            "Id": 29360,
+            "CPU": 10.1875
+          },
+          {
+            "Name": "WhatsApp.Root",
+            "Id": 6212,
+            "CPU": 47.046875
+          },
+          {
+            "Name": "WidgetBoard",
+            "Id": 21396,
+            "CPU": 4.328125
+          },
+          {
+            "Name": "WidgetService",
+            "Id": 24192,
+            "CPU": 3.265625
+          },
+          {
+            "Name": "WindowsPackageManagerServer",
+            "Id": 21780,
+            "CPU": 4.625
+          },
+          {
+            "Name": "wininit",
+            "Id": 1380,
+            "CPU": null
+          },
+          {
+            "Name": "winlogon",
+            "Id": 37696,
+            "CPU": null
+          },
+          {
+            "Name": "WinStore.App",
+            "Id": 29308,
+            "CPU": 14.359375
+          },
+          {
+            "Name": "wlanext",
+            "Id": 9576,
+            "CPU": null
+          },
+          {
+            "Name": "WmiApSrv",
+            "Id": 36712,
+            "CPU": null
+          },
+          {
+            "Name": "WmiPrvSE",
+            "Id": 6820,
+            "CPU": null
+          },
+          {
+            "Name": "WmiPrvSE",
+            "Id": 19744,
+            "CPU": null
+          },
+          {
+            "Name": "WMIRegistrationService",
+            "Id": 5080,
+            "CPU": null
+          },
+          {
+            "Name": "wslservice",
+            "Id": 8912,
+            "CPU": null
+          },
+          {
+            "Name": "WUDFHost",
+            "Id": 1796,
+            "CPU": null
+          },
+          {
+            "Name": "WUDFHost",
+            "Id": 2028,
+            "CPU": null
+          },
+          {
+            "Name": "XtuService",
+            "Id": 4332,
+            "CPU": null
+          }
+        ],
+        "permissionLevel": 0,
+        "toolName": "getRunningProcesses",
+        "timestamp": "2026-02-06T06:12:37.070Z"
+      }
+    ],
+    "success": true
+  }
+]

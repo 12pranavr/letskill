@@ -1,0 +1,107 @@
+{
+  "name": {
+    "name": "pranav"
+  },
+  "timezone": "IST",
+  "preferences": {
+    "responseStyle": "balanced",
+    "language": "en",
+    "theme": "dark"
+  },
+  "patterns": {
+    "commonTools": {
+      "whatsappManager": 1,
+      "getSystemInfo": 4,
+      "setMyName": 1,
+      "setReminder": 1,
+      "listDirectory": 1,
+      "getVolume": 1,
+      "getRunningProcesses": 1
+    },
+    "commandHistory": [
+      {
+        "command": "open whatsapp and send msg to pranav saying hi ",
+        "timestamp": "2026-02-05T18:52:59.419Z"
+      },
+      {
+        "command": "hi",
+        "timestamp": "2026-02-05T20:18:51.359Z"
+      },
+      {
+        "command": "get system info",
+        "timestamp": "2026-02-05T20:34:37.965Z"
+      },
+      {
+        "command": "gg",
+        "timestamp": "2026-02-05T20:40:59.718Z"
+      },
+      {
+        "command": "hi",
+        "timestamp": "2026-02-06T02:49:00.037Z"
+      },
+      {
+        "command": "oi",
+        "timestamp": "2026-02-06T02:49:37.146Z"
+      },
+      {
+        "command": "my name is pranav",
+        "timestamp": "2026-02-06T02:58:59.480Z"
+      },
+      {
+        "command": "say my name ",
+        "timestamp": "2026-02-06T02:59:18.322Z"
+      },
+      {
+        "command": "remind me to go out at 11 am today ",
+        "timestamp": "2026-02-06T03:23:25.444Z"
+      },
+      {
+        "command": "list directory ~/Desktop",
+        "timestamp": "2026-02-06T03:25:22.336Z"
+      },
+      {
+        "command": "get system info",
+        "timestamp": "2026-02-06T03:25:34.532Z"
+      },
+      {
+        "command": "oi",
+        "timestamp": "2026-02-06T03:29:37.469Z"
+      },
+      {
+        "command": "hi",
+        "timestamp": "2026-02-06T04:24:46.001Z"
+      },
+      {
+        "command": "decrease the volume by 50 %",
+        "timestamp": "2026-02-06T04:25:12.642Z"
+      },
+      {
+        "command": "get system info",
+        "timestamp": "2026-02-06T06:06:20.545Z"
+      },
+      {
+        "command": "get system info",
+        "timestamp": "2026-02-06T06:11:22.556Z"
+      },
+      {
+        "command": "check running processes",
+        "timestamp": "2026-02-06T06:12:32.345Z"
+      },
+      {
+        "command": "hi",
+        "timestamp": "2026-02-06T07:20:36.794Z"
+      }
+    ],
+    "timePatterns": {
+      "0": 1,
+      "2": 1,
+      "8": 4,
+      "9": 1,
+      "11": 3
+    }
+  },
+  "metadata": {
+    "created": "2026-02-05T16:41:56.265Z",
+    "lastUpdated": "2026-02-06T07:20:36.794Z"
+  }
+}

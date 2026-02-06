@@ -13,51 +13,36 @@ export default function CommandInput({ onSubmit, disabled }) {
     };
 
     return (
-        <div className="command-input-container glass">
-            <form onSubmit={handleSubmit} className="command-form">
-                <div className="input-wrapper">
-                    <div className="input-icon">⚡</div>
-                    <input
-                        type="text"
-                        value={command}
-                        onChange={(e) => setCommand(e.target.value)}
-                        placeholder="Enter command: open Chrome, create folder, organize files..."
-                        className="command-input input"
-                        disabled={disabled}
-                        autoFocus
-                    />
-                    <button
-                        type="submit"
-                        className="btn btn-primary submit-btn"
-                        disabled={disabled || !command.trim()}
-                    >
-                        Execute
-                    </button>
-                </div>
+        <div className="command-bar-wrapper">
+            <form onSubmit={handleSubmit} className="command-bar glass">
+                <div className="bar-icon">⛩️</div>
+                <input
+                    type="text"
+                    value={command}
+                    onChange={(e) => setCommand(e.target.value)}
+                    placeholder="Tell Monk what to do..."
+                    className="bar-input"
+                    disabled={disabled}
+                    autoFocus
+                />
+                <button
+                    type="submit"
+                    className="bar-submit-btn"
+                    disabled={disabled || !command.trim()}
+                >
+                    {disabled ? '...' : 'Run'}
+                </button>
             </form>
 
-            <div className="quick-commands">
-                <span className="quick-label">Quick:</span>
-                <button
-                    className="quick-btn glass-hover"
-                    onClick={() => setCommand('get system info')}
-                    disabled={disabled}
-                >
-                    System Info
+            <div className="quick-actions">
+                <button className="chip glass" onClick={() => setCommand('get system info')}>
+                    🖥️ System Info
                 </button>
-                <button
-                    className="quick-btn glass-hover"
-                    onClick={() => setCommand('list directory ~/Desktop')}
-                    disabled={disabled}
-                >
-                    List Desktop
+                <button className="chip glass" onClick={() => setCommand('list directory ~/Desktop')}>
+                    📂 List Files
                 </button>
-                <button
-                    className="quick-btn glass-hover"
-                    onClick={() => setCommand('get running processes')}
-                    disabled={disabled}
-                >
-                    Processes
+                <button className="chip glass" onClick={() => setCommand('check running processes')}>
+                    ⚙️ Processes
                 </button>
             </div>
         </div>

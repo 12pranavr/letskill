@@ -1,80 +1,123 @@
 import { GoogleGenerativeAI } from '@google/generative-ai';
-import { SYSTEM_PROMPT, getUserPrompt } from './prompt-templates.js';
+import { getSystemPrompt, getUserPrompt } from './prompt-templates.js';
+import retryHandler from '../utils/retry-handler.js';
+import skillsManager from '../skills/skills-manager.js';
 
 class GeminiClient {
     constructor(apiKey, modelName) {
         this.genAI = new GoogleGenerativeAI(apiKey);
-        this.model = this.genAI.getGenerativeModel({
-            model: modelName,
-            generationConfig: {
-                temperature: 0.7,
-                topP: 0.95,
-                topK: 40,
-                maxOutputTokens: 2048,
-            }
-        });
+        this.apiKey = apiKey;
+        this.modelName = modelName;
     }
 
-    async processCommand(userCommand) {
-        try {
-            const prompt = `${SYSTEM_PROMPT}\n\n${getUserPrompt(userCommand)}`;
+    async sleep(ms) {
+        return new Promise(resolve => setTimeout(resolve, ms));
+    }
 
-            const result = await this.model.generateContent(prompt);
-            const response = await result.response;
-            let text = response.text();
+    /**
+     * Enhance prompt with relevant skills
+     */
+    enhancePromptWithSkills(userMessage) {
+        // Find relevant skills
+        const relevantSkills = skillsManager.findRelevantSkills(userMessage, 2);
 
-            console.log('Raw AI response:', text);
+        if (relevantSkills.length === 0) {
+            return null; // No skills enhancement needed
+        }
 
-            // Try to extract JSON from the response
-            // First, try to remove markdown code blocks if present
-            text = text.replace(/```json\s*/g, '').replace(/```\s*/g, '').trim();
+        // Build skills context
+        let skillsContext = '\n\n## 📚 SPECIALIZED KNOWLEDGE\n\n';
+        skillsContext += 'You have access to the following specialized skills to help with this task:\n\n';
 
-            // Try to find JSON object in the response
-            let jsonMatch = text.match(/\{[\s\S]*\}/);
+        relevantSkills.forEach((skill, index) => {
+            skillsContext += `### Skill ${index + 1}: ${skill.metadata.name}\n`;
+            skillsContext += `**Triggers**: ${skill.metadata.triggers.join(', ')}\n\n`;
+            skillsContext += skill.content;
+            skillsContext += '\n\n---\n\n';
+        });
 
-            if (!jsonMatch) {
-                // If no JSON found, try to parse the entire text as JSON
-                try {
-                    const parsed = JSON.parse(text);
-                    return this.validateResponse(parsed);
-                } catch (e) {
-                    console.error('Failed to parse AI response as JSON:', text);
-                    // Return a fallback CHAT response explaining the issue
-                    return {
-                        mode: 'CHAT',
-                        tools: [],
-                        message: `I had trouble understanding that command. The supported tools are: file operations, app control (open/close), browser automation, and system info. WhatsApp, email, and SMS are not supported. How can I help you with the available tools?`
-                    };
+        skillsContext += '**IMPORTANT**: Use the guidance and best practices from these skills to accomplish the user\'s task more effectively.\n';
+
+        return {
+            skillsContext,
+            skillsUsed: relevantSkills.map(s => s.metadata.name)
+        };
+    }
+
+    /**
+     * Process command with optional image (Vision capabilities)
+     * @param {string} userCommand 
+     * @param {string} [imageBase64] - Optional base64 image data
+     */
+    async processCommand(userCommand, imageBase64 = null) {
+        const result = await retryHandler.executeWithRetry(
+            async () => {
+                // Check for skills enhancement
+                const skillsEnhancement = this.enhancePromptWithSkills(userCommand);
+
+                let enhancedUserCommand = userCommand;
+                let skillsUsed = [];
+
+                if (skillsEnhancement) {
+                    enhancedUserCommand = userCommand + skillsEnhancement.skillsContext;
+                    // Add instruction to prefer native tools if available
+                    enhancedUserCommand += '\n\n[SYSTEM NOTE]: If a Native Tool (like executePowerShell, readFile, etc.) can perform the task directly, PREFER IT over the Skills methods above. Skills are secondary options.';
+                    skillsUsed = skillsEnhancement.skillsUsed;
+                    console.log(`🎯 Using skills: ${skillsUsed.join(', ')}`);
                 }
-            }
 
-            const parsed = JSON.parse(jsonMatch[0]);
-            return this.validateResponse(parsed);
+                const systemPrompt = await getSystemPrompt();
+                const model = this.genAI.getGenerativeModel({
+                    model: this.modelName,
+                    generationConfig: {
+                        temperature: 0.1,
+                        maxOutputTokens: 2048,
+                        responseMimeType: "application/json"
+                    }
+                });
 
-        } catch (error) {
-            console.error('Gemini API error:', error);
+                // Construct prompts
+                const textPrompt = systemPrompt + "\n\n" + getUserPrompt(enhancedUserCommand);
 
-            // Fallback response
+                let promptParts = [textPrompt];
+
+                // If image provided, add it to prompt
+                if (imageBase64) {
+                    console.log('📸 Attaching screenshot to Gemini prompt...');
+                    promptParts.push({
+                        inlineData: {
+                            mimeType: "image/png",
+                            data: imageBase64
+                        }
+                    });
+                }
+
+                const result = await model.generateContent(promptParts);
+                const response = await result.response;
+                let text = response.text();
+
+                console.log('AI Response:', text);
+
+                try {
+                    return JSON.parse(text);
+                } catch (e) {
+                    const jsonMatch = text.match(/\{[\s\S]*\}/);
+                    if (jsonMatch) return JSON.parse(jsonMatch[0]);
+                    throw e;
+                }
+            },
+            'Gemini API'
+        );
+
+        if (result.success) {
+            return result.data;
+        } else {
+            // Return user-friendly error as CHAT mode response
             return {
                 mode: 'CHAT',
-                tools: [],
-                message: `I encountered an error processing your request. Please try rephrasing your command or ask me what I can do.`
+                message: result.message
             };
         }
     }
-
-    validateResponse(parsed) {
-        // Validate response structure
-        if (!parsed.mode || !parsed.message) {
-            throw new Error('Invalid AI response structure');
-        }
-
-        return {
-            mode: parsed.mode,
-            tools: parsed.tools || [],
-            message: parsed.message
-        };
-    }
 }
-
 export default GeminiClient;

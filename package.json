@@ -1,25 +1,43 @@
 {
-  "name": "systemai",
-  "version": "1.0.0",
-  "description": "Autonomous AI agent with system control capabilities",
-  "type": "module",
-  "scripts": {
-    "dev": "concurrently \"npm run server\" \"npm run client\"",
-    "server": "node server.js",
-    "client": "cd src/frontend && npm run dev",
-    "build": "cd src/frontend && npm run build"
-  },
-  "keywords": ["ai", "automation", "gemini", "system-control"],
-  "author": "",
-  "license": "MIT",
-  "dependencies": {
-    "@google/generative-ai": "^0.21.0",
-    "cors": "^2.8.5",
-    "dotenv": "^16.4.5",
-    "express": "^4.21.2",
-    "ws": "^8.18.0"
-  },
-  "devDependencies": {
-    "concurrently": "^9.1.2"
-  }
+    "name": "monk-by-gemini",
+    "version": "1.0.0",
+    "description": "AI-Powered Autonomous Agent with Advanced Computer Control",
+    "main": "server.js",
+    "type": "module",
+    "scripts": {
+        "start": "node server.js",
+        "server": "node server.js",
+        "client": "cd src/frontend && npm run dev",
+        "dev": "concurrently \"npm run server\" \"npm run client\"",
+        "test": "echo \"Error: no test specified\" && exit 1"
+    },
+    "keywords": [
+        "ai",
+        "gemini",
+        "agent",
+        "automation",
+        "mcp"
+    ],
+    "author": "Monk",
+    "license": "ISC",
+    "dependencies": {
+        "@google/generative-ai": "^0.21.0",
+        "@nut-tree-fork/nut-js": "*",
+        "axios": "*",
+        "brightness": "*",
+        "cors": "^2.8.5",
+        "dotenv": "^16.4.5",
+        "express": "^4.19.2",
+        "lodash": "^4.17.21",
+        "loudness": "*",
+        "node-schedule": "^2.1.1",
+        "node-telegram-bot-api": "^0.66.0",
+        "open": "*",
+        "puppeteer": "*",
+        "screenshot-desktop": "*",
+        "ws": "^8.16.0"
+    },
+    "devDependencies": {
+        "concurrently": "^8.2.2"
+    }
 }

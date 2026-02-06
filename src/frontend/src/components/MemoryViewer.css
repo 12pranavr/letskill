@@ -1,0 +1,191 @@
+.memory-viewer {
+    height: 100%;
+    max-height: 100vh;
+    padding: var(--space-lg);
+    border-radius: var(--radius-lg);
+    background: var(--bg-secondary);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xl);
+    overflow-y: auto;
+    overflow-x: hidden;
+    border: 1px solid var(--glass-border);
+}
+
+/* Custom Scrollbar */
+.memory-viewer::-webkit-scrollbar {
+    width: 6px;
+}
+
+.memory-viewer::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.memory-viewer::-webkit-scrollbar-thumb {
+    background: var(--accent-primary);
+    border-radius: 3px;
+}
+
+.memory-viewer::-webkit-scrollbar-thumb:hover {
+    background: var(--accent-secondary);
+}
+
+.sidebar-title {
+    font-size: 0.7rem;
+    color: var(--text-tertiary);
+    letter-spacing: 0.1em;
+    font-weight: 500;
+    text-transform: uppercase;
+    border-bottom: 1px solid var(--glass-border);
+    padding-bottom: var(--space-sm);
+}
+
+.memory-block {
+    animation: fadeIn 0.3s ease-out;
+}
+
+.memory-block h4 {
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+    margin-bottom: var(--space-md);
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.memory-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--space-sm);
+    font-size: 0.85rem;
+    padding: var(--space-xs) 0;
+}
+
+.label {
+    color: var(--text-tertiary);
+    font-weight: 400;
+    font-size: 0.8rem;
+}
+
+.value {
+    color: var(--text-primary);
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    font-weight: 400;
+}
+
+.status-badge {
+    background: var(--accent-subtle);
+    color: var(--accent-primary);
+    padding: 3px var(--space-sm);
+    border-radius: var(--radius-xs);
+    font-size: 0.7rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    border: 1px solid rgba(74, 222, 128, 0.2);
+}
+
+.code-block {
+    background: var(--bg-tertiary);
+    padding: var(--space-md);
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--glass-border);
+    overflow-x: auto;
+}
+
+.code-block pre {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+    margin: 0;
+    line-height: 1.5;
+}
+
+.reminders-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+}
+
+.reminder-card {
+    background: var(--bg-tertiary);
+    padding: var(--space-md);
+    border-radius: var(--radius-sm);
+    border-left: 2px solid var(--warning);
+    border: 1px solid var(--glass-border);
+    border-left: 2px solid var(--warning);
+}
+
+.reminder-card .time {
+    font-size: 0.7rem;
+    color: var(--warning);
+    margin-bottom: var(--space-xs);
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.reminder-card .msg {
+    font-size: 0.85rem;
+    color: var(--text-primary);
+    line-height: 1.5;
+    font-weight: 400;
+}
+
+.placeholder {
+    font-style: italic;
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    text-align: center;
+    padding: var(--space-md);
+    opacity: 0.6;
+}
+
+/* Favorites and Lists */
+.fav-category {
+    margin-bottom: var(--space-md);
+}
+
+.fav-label {
+    display: block;
+    font-size: 0.7rem;
+    color: var(--text-tertiary);
+    margin-bottom: var(--space-xs);
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.list-items {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-xs);
+}
+
+.list-tag {
+    background: var(--bg-tertiary);
+    color: var(--warning);
+    padding: 3px var(--space-sm);
+    border-radius: var(--radius-xs);
+    font-size: 0.75rem;
+    font-weight: 400;
+    border: 1px solid var(--glass-border);
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+    .memory-viewer {
+        padding: var(--space-md);
+        gap: var(--space-lg);
+    }
+
+    .memory-block h4 {
+        font-size: 0.7rem;
+    }
+
+    .memory-item {
+        font-size: 0.8rem;
+    }
+}

@@ -3,10 +3,11 @@ import CommandInput from './components/CommandInput';
 import ExecutionPanel from './components/ExecutionPanel';
 import PermissionDialog from './components/PermissionDialog';
 import MemoryViewer from './components/MemoryViewer';
-import './styles/glass.css';
+import SkillsManager from './components/SkillsManager';
 import './App.css';
 
 function App() {
+  const [activeTab, setActiveTab] = useState('chat');
   const [status, setStatus] = useState('');
   const [mode, setMode] = useState('');
   const [steps, setSteps] = useState([]);
@@ -15,6 +16,19 @@ function App() {
   const [pendingTools, setPendingTools] = useState([]);
   const [sessionId, setSessionId] = useState('default');
   const [executing, setExecuting] = useState(false);
+
+  // Theme State
+  const [theme, setTheme] = useState(() => localStorage.getItem('theme') || 'dark');
+
+  // Apply Theme Effect
+  useEffect(() => {
+    document.documentElement.setAttribute('data-theme', theme);
+    localStorage.setItem('theme', theme);
+  }, [theme]);
+
+  const toggleTheme = () => {
+    setTheme(prev => prev === 'dark' ? 'light' : 'dark');
+  };
 
   // WebSocket connection for real-time updates
   useEffect(() => {
@@ -147,26 +161,66 @@ function App() {
     <div className="app">
       <div className="app-header fade-in">
         <h1 className="app-title">
-          <span className="gradient-text">System</span>
-          <span className="neon-text">AI</span>
+          <span className="logo-icon">☯</span>
+          <span className="gradient-text">Monk</span>
+          <span className="neon-text">by Gemini</span>
         </h1>
-        <p className="app-subtitle">Autonomous System Control Agent</p>
+        <p className="app-subtitle">AI-Powered Autonomous Agent</p>
+
+        <div className="header-controls" style={{ marginLeft: 'auto', display: 'flex', gap: '1rem', alignItems: 'center' }}>
+          <button className="theme-toggle glass" onClick={toggleTheme} title={`Switch to ${theme === 'dark' ? 'Light' : 'Dark'} Mode`}>
+            {theme === 'dark' ? '☀️' : '🌙'}
+          </button>
+        </div>
+
+        {/* Tab Navigation */}
+        <div className="tab-navigation">
+          <button
+            className={activeTab === 'chat' ? 'tab-btn active' : 'tab-btn'}
+            onClick={() => setActiveTab('chat')}
+          >
+            <span className="tab-icon">⛩️</span>
+            Chat
+          </button>
+          <button
+            className={activeTab === 'skills' ? 'tab-btn active' : 'tab-btn'}
+            onClick={() => setActiveTab('skills')}
+          >
+            <span className="tab-icon">📿</span>
+            Skills
+          </button>
+          <button
+            className={activeTab === 'memory' ? 'tab-btn active' : 'tab-btn'}
+            onClick={() => setActiveTab('memory')}
+          >
+            <span className="tab-icon">☯</span>
+            Memory
+          </button>
+        </div>
       </div>
 
       <div className="app-content">
-        <div className="main-section">
-          <CommandInput onSubmit={handleCommandSubmit} disabled={executing} />
-          <ExecutionPanel
-            status={status}
-            mode={mode}
-            steps={steps}
-            message={message}
-          />
-        </div>
+        {activeTab === 'chat' ? (
+          <>
+            <div className="main-section">
+              <CommandInput onSubmit={handleCommandSubmit} disabled={executing} />
+              <ExecutionPanel
+                status={status}
+                mode={mode}
+                steps={steps}
+                message={message}
+              />
+            </div>
 
-        <aside className="sidebar">
+            <aside className="sidebar">
+              <MemoryViewer />
+            </aside>
+          </>
+        ) : activeTab === 'skills' ? (
+          <SkillsManager />
+        ) : (
           <MemoryViewer />
-        </aside>
+        )}
       </div>
 
       <PermissionDialog

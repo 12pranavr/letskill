@@ -3,7 +3,6 @@ import { promisify } from 'util';
 
 const execAsync = promisify(exec);
 
-// Common Windows applications and their executable names
 const APP_MAPPINGS = {
     'chrome': 'chrome.exe',
     'google chrome': 'chrome.exe',
@@ -22,16 +21,21 @@ const APP_MAPPINGS = {
     'word': 'winword.exe',
     'excel': 'excel.exe',
     'powerpoint': 'powerpnt.exe',
-    'outlook': 'outlook.exe'
+    'outlook': 'outlook.exe',
+    'whatsapp': 'whatsapp:',
+    'slack': 'slack:',
+    'teams': 'msteams:',
+    'mail': 'mailto:',
+    'calendar': 'outlookcal:'
 };
 
-export async function openApplication({ name }) {
+export async function openApplication({ name, args = "" }) {
     try {
         const appName = name.toLowerCase();
-        const executable = APP_MAPPINGS[appName] || name;
-
-        // Try to start the application
-        await execAsync(`start ${executable}`, { shell: 'powershell.exe' });
+        const target = APP_MAPPINGS[appName] || name;
+        const command = `start ${target} ${args}`;
+        
+        await execAsync(command, { shell: 'powershell.exe' });
 
         return {
             success: true,
@@ -51,7 +55,7 @@ export async function closeApplication({ name }) {
     try {
         const appName = name.toLowerCase();
         const executable = APP_MAPPINGS[appName] || name;
-        const processName = executable.replace('.exe', '');
+        const processName = executable.replace('.exe', '').replace(':', '');
 
         await execAsync(`Stop-Process -Name "${processName}" -ErrorAction SilentlyContinue`,
             { shell: 'powershell.exe' });

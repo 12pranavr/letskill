@@ -1,69 +1,78 @@
-import { useEffect, useRef } from 'react';
-import '../styles/ExecutionPanel.css';
+import React, { useEffect, useRef } from 'react';
+import './ExecutionPanel.css';
 
-export default function ExecutionPanel({ status, mode, steps, message }) {
-    const panelRef = useRef(null);
+const ExecutionPanel = ({ steps, status, mode, message }) => {
+    const scrollRef = useRef(null);
 
     useEffect(() => {
-        if (panelRef.current) {
-            panelRef.current.scrollTop = panelRef.current.scrollHeight;
+        if (scrollRef.current) {
+            scrollRef.current.scrollTop = scrollRef.current.scrollHeight;
         }
-    }, [steps]);
+    }, [steps, status]);
+
+    if (mode === 'CHAT' && !status && !steps?.length) {
+        return (
+            <div className="execution-panel chat-mode fade-in">
+                <div className="chat-bubble ai">
+                    <div className="avatar">🧘</div>
+                    <div className="bubble-content">{message || "Monk is ready. What would you like me to do?"}</div>
+                </div>
+            </div>
+        );
+    }
+
+    if (!steps?.length && !status && !message) {
+        return (
+            <div className="execution-panel empty fade-in">
+                <div className="empty-content">
+                    <div className="pulse-ring"></div>
+                    <p>Awaiting Instructions</p>
+                </div>
+            </div>
+        )
+    }
 
     return (
-        <div className="execution-panel glass-lg">
-            <div className="panel-header">
-                <h2 className="panel-title gradient-text">Execution Status</h2>
-                {mode && (
-                    <span className={`badge ${mode === 'COMMAND' ? 'badge-command' : 'badge-chat'}`}>
-                        {mode} MODE
-                    </span>
-                )}
-            </div>
+        <div className="execution-panel fade-in" ref={scrollRef}>
+            <header className="panel-header">
+                <span className="status-dot"></span>
+                <h3>{mode === 'PLANNING' ? 'PLANNING SEQUENCE' : 'EXECUTION LOG'}</h3>
+            </header>
 
-            <div className="panel-content" ref={panelRef}>
+            <div className="log-stream">
+                {steps.map((step, index) => (
+                    <div key={index} className={`log-entry ${step.success ? 'success' : 'pending'} fade-up`} style={{ animationDelay: `${index * 0.05}s` }}>
+                        <div className="log-timestamp">
+                            {step.timestamp ? new Date(step.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false }) : '00:00:00'}
+                        </div>
+                        <div className="log-line">
+                            <span className="log-tool">[{step.toolName || step.tool || step.name}]</span>
+                            <span className="log-message">
+                                {typeof step.result === 'string' ? step.result : JSON.stringify(step.result)}
+                            </span>
+                        </div>
+                        <div className="log-status">{step.success ? '✓' : '...'}</div>
+                    </div>
+                ))}
+
                 {status && (
-                    <div className="status-message fade-in">
-                        <div className="status-icon shimmer">⚙️</div>
-                        <span>{status}</span>
+                    <div className="log-entry active-status">
+                        <span className="typing-indicator">
+                            <span></span><span></span><span></span>
+                        </span>
+                        <span className="scrolling-text">{status}</span>
                     </div>
                 )}
 
-                {steps && steps.length > 0 && (
-                    <div className="steps-list">
-                        {steps.map((step, index) => (
-                            <div
-                                key={index}
-                                className={`step-item glass-hover fade-in ${step.success ? 'step-success' : 'step-error'}`}
-                                style={{ animationDelay: `${index * 0.1}s` }}
-                            >
-                                <div className="step-icon">
-                                    {step.success ? '✓' : '✗'}
-                                </div>
-                                <div className="step-content">
-                                    <div className="step-tool">{step.toolName}</div>
-                                    <div className="step-message">{step.message}</div>
-                                </div>
-                            </div>
-                        ))}
-                    </div>
-                )}
-
-                {message && (
-                    <div className="final-message glass neon-glow fade-in">
-                        <div className="message-icon">🤖</div>
-                        <div className="message-text">{message}</div>
-                    </div>
-                )}
-
-                {!status && !steps && !message && (
-                    <div className="empty-state">
-                        <div className="empty-icon">🚀</div>
-                        <p>Ready to execute commands...</p>
-                        <p className="empty-subtitle">Enter a command to get started</p>
+                {message && mode !== 'CHAT' && !status && (
+                    <div className="log-summary fade-in">
+                        <div className="summary-icon">ℹ️</div>
+                        <div className="summary-text">{message}</div>
                     </div>
                 )}
             </div>
         </div>
     );
-}
+};
+
+export default ExecutionPanel;
