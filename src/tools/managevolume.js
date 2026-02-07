@@ -195,6 +195,10 @@ export const main = async ({ action, value }) => {
     return muteVolume();
   } else if (action === "unmute") {
     return unmuteVolume();
+  } else if (action === "increase") {
+    return increaseVolume({ amount: value || 5 });
+  } else if (action === "decrease") {
+    return decreaseVolume({ amount: value || 5 });
   }
-  return { success: false, message: "Invalid action. Use: set, get, mute, unmute" };
+  return { success: false, message: "Invalid action. Use: set, get, mute, unmute, increase, decrease" };
 };

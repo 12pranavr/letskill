@@ -22,20 +22,28 @@
     "license": "ISC",
     "dependencies": {
         "@google/generative-ai": "^0.21.0",
+        "@modelcontextprotocol/sdk": "^1.26.0",
         "@nut-tree-fork/nut-js": "*",
         "axios": "*",
         "brightness": "*",
         "cors": "^2.8.5",
         "dotenv": "^16.4.5",
         "express": "^4.19.2",
+        "fs": "^0.0.1-security",
+        "fs-extra": "^11.3.3",
+        "googleapis": "^171.4.0",
         "lodash": "^4.17.21",
         "loudness": "*",
+        "mailparser": "^3.9.3",
         "node-schedule": "^2.1.1",
         "node-telegram-bot-api": "^0.66.0",
+        "nodemailer": "^8.0.0",
         "open": "*",
+        "path": "^0.12.7",
         "puppeteer": "*",
         "screenshot-desktop": "*",
-        "ws": "^8.16.0"
+        "ws": "^8.16.0",
+        "zod": "^4.3.6"
     },
     "devDependencies": {
         "concurrently": "^8.2.2"

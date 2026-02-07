@@ -12,6 +12,8 @@ mouse.config.autoDelayMs = 10;
 mouse.config.mouseSpeed = 2000;
 keyboard.config.autoDelayMs = 10;
 
+import * as emailTools from './email-tools.js';
+
 export class AdvancedComputerUse {
     constructor() {
         this.activeProcesses = new Map();
@@ -235,5 +237,22 @@ export class AdvancedComputerUse {
     async wait(seconds) {
         await new Promise(r => setTimeout(r, seconds * 1000));
         return { waited: seconds };
+    }
+
+    // ====== EMAIL TOOLS ======
+    async sendEmail(to, subject, body, generateBody, bodyPrompt, tone) {
+        return await emailTools.sendEmail({ to, subject, body, generateBody, bodyPrompt, tone });
+    }
+
+    async checkEmails(maxResults) {
+        return await emailTools.checkEmails({ maxResults });
+    }
+
+    async replyEmail(messageId, threadId, replyBody, generateReply, replyPrompt) {
+        return await emailTools.replyEmail({ messageId, threadId, replyBody, generateReply, replyPrompt });
+    }
+
+    async searchEmails(query, maxResults) {
+        return await emailTools.searchEmails({ query, maxResults });
     }
 }

@@ -2359,5 +2359,254 @@
       }
     ],
     "success": true
+  },
+  {
+    "timestamp": "2026-02-06T07:29:20.986Z",
+    "sessionId": "default",
+    "command": "remind me to go in an walk on 4pm today",
+    "mode": "COMMAND",
+    "tools": [
+      {
+        "name": "setReminder",
+        "params": {
+          "time": "2026-02-06T16:00:00",
+          "message": "Go for a walk"
+        }
+      }
+    ],
+    "results": [
+      {
+        "success": true,
+        "message": "Reminder set for 2026-02-06T16:00:00: \"Go for a walk\"",
+        "id": "1770362960982",
+        "toolName": "setReminder",
+        "timestamp": "2026-02-06T07:29:20.983Z"
+      }
+    ],
+    "success": true
+  },
+  {
+    "timestamp": "2026-02-06T17:47:21.586Z",
+    "sessionId": "test-session",
+    "command": "list files in the current directory using the terminal",
+    "mode": "COMMAND",
+    "tools": [
+      {
+        "name": "execute_terminal_command",
+        "params": {
+          "command": "dir"
+        }
+      }
+    ],
+    "results": [
+      {
+        "success": false,
+        "message": "Error executing execute_terminal_command: command.toLowerCase is not a function",
+        "error": "command.toLowerCase is not a function",
+        "toolName": "execute_terminal_command"
+      }
+    ],
+    "success": false
+  },
+  {
+    "timestamp": "2026-02-06T18:05:03.153Z",
+    "sessionId": "test-session",
+    "command": "list files in the current directory using the terminal",
+    "mode": "COMMAND",
+    "tools": [
+      {
+        "name": "execute_terminal_command",
+        "params": {
+          "command": "dir"
+        }
+      }
+    ],
+    "results": [
+      {
+        "success": true,
+        "stdout": "Volume in drive C has no label.\r\n Volume Serial Number is BE91-3CC0\r\n\r\n Directory of C:\\Users\\iampr\\OneDrive\\Desktop\\letskill\r\n\r\n06-02-2026  12:41    <DIR>          .\r\n06-02-2026  08:05    <DIR>          ..\r\n06-02-2026  12:39               171 .env\r\n06-02-2026  22:02    <DIR>          .git\r\n28-01-2026  09:58                76 .gitignore\r\n06-02-2026  09:53    <DIR>          bin\r\n06-02-2026  23:22                28 config.json\r\n06-02-2026  10:13             1,970 current_screen.png\r\n05-02-2026  01:27             1,914 debug.log\r\n05-02-2026  01:37             2,008 debug_retry.log\r\n05-02-2026  01:30             1,816 debug_sched.log\r\n05-02-2026  01:37             1,784 debug_task.log\r\n05-02-2026  08:19               137 final_check.log\r\n05-02-2026  08:19                 0 final_err.log\r\n05-02-2026  02:16               500 frontend_log.txt\r\n06-02-2026  12:10    <DIR>          logs\r\n06-02-2026  09:30             2,175 monk.text\r\n06-02-2026  14:19    <DIR>          node_modules\r\n05-02-2026  08:17             1,340 output.log\r\n06-02-2026  22:04           341,740 package-lock.json\r\n06-02-2026  14:20             1,311 package.json\r\n06-02-2026  12:57             4,440 README.md\r\n06-02-2026  23:32    <DIR>          scripts\r\n06-02-2026  14:37            12,385 server.js\r\n05-02-2026  08:20               930 server_error.log\r\n05-02-2026  08:20                86 server_live.log\r\n05-02-2026  21:34             6,148 server_run.log\r\n05-02-2026  23:39    <DIR>          skills\r\n06-02-2026  14:19    <DIR>          src\r\n05-02-2026  00:58                14 test_write.txt\r\n05-02-2026  09:09    <DIR>          whatsapp_session\r\n              21 File(s)        380,973 bytes\r\n              10 Dir(s)  467,429,822,464 bytes free",
+        "stderr": "",
+        "command": "dir",
+        "toolName": "execute_terminal_command",
+        "timestamp": "2026-02-06T18:05:03.151Z"
+      }
+    ],
+    "success": true
+  },
+  {
+    "timestamp": "2026-02-06T18:10:43.397Z",
+    "sessionId": "default",
+    "command": "check is there any file named claw in desktop",
+    "mode": "COMMAND",
+    "tools": [
+      {
+        "name": "searchFiles",
+        "params": {
+          "pattern": "claw",
+          "directory": "~/Desktop"
+        }
+      }
+    ],
+    "results": [
+      {
+        "success": true,
+        "message": "Found 0 matches:\n",
+        "data": [],
+        "permissionLevel": 0,
+        "toolName": "searchFiles",
+        "timestamp": "2026-02-06T18:10:43.396Z"
+      }
+    ],
+    "success": true
+  },
+  {
+    "timestamp": "2026-02-06T18:14:58.266Z",
+    "sessionId": "default",
+    "command": "check is there any file named claw in desktop",
+    "mode": "COMMAND",
+    "tools": [
+      {
+        "name": "listDirectory",
+        "params": {
+          "path": "Desktop"
+        }
+      }
+    ],
+    "results": [
+      {
+        "success": false,
+        "message": "Failed to list directory: ENOENT: no such file or directory, scandir 'C:\\Users\\iampr\\OneDrive\\Desktop\\letskill\\Desktop'",
+        "permissionLevel": 0,
+        "toolName": "listDirectory",
+        "timestamp": "2026-02-06T18:14:58.264Z"
+      }
+    ],
+    "success": false
+  },
+  {
+    "timestamp": "2026-02-06T18:15:57.786Z",
+    "sessionId": "default",
+    "command": "check is there any file named claw in desktop",
+    "mode": "COMMAND",
+    "tools": [
+      {
+        "name": "execute_terminal_command",
+        "params": {
+          "command": "dir \"C:\\Users\\iampr\\OneDrive\\Desktop\\claw*\" /b"
+        }
+      }
+    ],
+    "results": [
+      {
+        "success": true,
+        "stdout": "claw\r\nclaw1.0\r\nclaw2",
+        "stderr": "",
+        "command": "dir \"C:\\Users\\iampr\\OneDrive\\Desktop\\claw*\" /b",
+        "toolName": "execute_terminal_command",
+        "timestamp": "2026-02-06T18:15:57.785Z"
+      }
+    ],
+    "success": true
+  },
+  {
+    "timestamp": "2026-02-06T18:41:12.707Z",
+    "sessionId": "default",
+    "command": "check weatre it findis the save my folder called mcp in desktop",
+    "mode": "COMMAND",
+    "tools": [
+      {
+        "name": "execute_command",
+        "params": {
+          "command": "dir \"C:\\Users\\iampr\\OneDrive\\Desktop\\mcp\" /ad /b"
+        }
+      }
+    ],
+    "results": [
+      {
+        "success": true,
+        "stdout": "data\r\nmemory\r\nmission_data\r\nnode_modules\r\nsrc",
+        "stderr": "",
+        "command": "dir \"C:\\Users\\iampr\\OneDrive\\Desktop\\mcp\" /ad /b",
+        "toolName": "execute_command",
+        "timestamp": "2026-02-06T18:41:12.705Z"
+      }
+    ],
+    "success": true
+  },
+  {
+    "timestamp": "2026-02-06T18:43:52.898Z",
+    "sessionId": "default",
+    "command": "Checking for the existence of a folder named jarvis  on the Desktop",
+    "mode": "COMMAND",
+    "tools": [
+      {
+        "name": "execute_command",
+        "params": {
+          "command": "dir \"C:\\Users\\iampr\\OneDrive\\Desktop\\jarvis\" /ad /b"
+        }
+      }
+    ],
+    "results": [
+      {
+        "success": true,
+        "stdout": "JARVIS-",
+        "stderr": "",
+        "command": "dir \"C:\\Users\\iampr\\OneDrive\\Desktop\\jarvis\" /ad /b",
+        "toolName": "execute_command",
+        "timestamp": "2026-02-06T18:43:52.893Z"
+      }
+    ],
+    "success": true
+  },
+  {
+    "timestamp": "2026-02-06T18:47:16.242Z",
+    "sessionId": "default",
+    "command": "check where a foler called jarvis exsits",
+    "mode": "COMMAND",
+    "tools": [
+      {
+        "name": "execute_command",
+        "params": {
+          "command": "powershell -command \"Get-ChildItem -Path 'C:\\Users\\iampr' -Filter 'jarvis' -Directory -Recurse -Depth 3 -ErrorAction SilentlyContinue | Select-Object -ExpandProperty FullName\""
+        }
+      }
+    ],
+    "results": [
+      {
+        "success": true,
+        "stdout": "C:\\Users\\iampr\\OneDrive\\Desktop\\JARVIS",
+        "stderr": "",
+        "command": "powershell -command \"Get-ChildItem -Path 'C:\\Users\\iampr' -Filter 'jarvis' -Directory -Recurse -Depth 3 -ErrorAction SilentlyContinue | Select-Object -ExpandProperty FullName\"",
+        "toolName": "execute_command",
+        "timestamp": "2026-02-06T18:47:16.240Z"
+      }
+    ],
+    "success": true
+  },
+  {
+    "timestamp": "2026-02-06T18:52:23.753Z",
+    "sessionId": "default",
+    "command": "Force scan: show me all files starting with jarvis on desktop",
+    "mode": "COMMAND",
+    "tools": [
+      {
+        "name": "execute_command",
+        "params": {
+          "command": "dir \"C:\\Users\\iampr\\OneDrive\\Desktop\\jarvis*\" /b /a-d"
+        }
+      }
+    ],
+    "results": [
+      {
+        "success": false,
+        "error": "Command failed: dir \"C:\\Users\\iampr\\OneDrive\\Desktop\\jarvis*\" /b /a-d\nFile Not Found\r\n",
+        "stdout": "",
+        "stderr": "File Not Found",
+        "command": "dir \"C:\\Users\\iampr\\OneDrive\\Desktop\\jarvis*\" /b /a-d",
+        "toolName": "execute_command",
+        "timestamp": "2026-02-06T18:52:23.751Z"
+      }
+    ],
+    "success": false
   }
 ]

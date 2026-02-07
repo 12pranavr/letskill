@@ -1,4 +1,7 @@
+import * as writeTextToFile from './writetexttofile.js';
+import * as forceSetBrightness from './forcesetbrightness.js';
 // import * as emailManager from './emailmanager.js';
+import * as emailTools from './email-tools.js';
 import * as manageVolume from './managevolume.js';
 import * as whatsappManager from './whatsappmanager.js';
 import * as trackBTC from './trackbtc.js';
@@ -15,10 +18,57 @@ import * as computerControl from './computer-control.js';
 import * as brightness from './brightness.js';
 import * as powerManagement from './power-management.js';
 import * as windowsAutomation from './windows-automation.js';
+import * as terminalControl from './terminal-control.js';
 import { exec } from 'child_process';
 import { promisify } from 'util';
 
 const execAsync = promisify(exec);
+
+import tools from './index.js';
+
+export const executeTerminalCommand = (params) => {
+    const { command, ...options } = params || {};
+    return tools.executeTerminal(options.shell || 'cmd', command, options);
+};
+
+export const getRecentDownloads = async (params) => {
+    const { limit } = params || {};
+    try {
+        const result = await terminalControl.getRecentDownloads(limit);
+        return { success: true, downloads: result };
+    } catch (error) {
+        return { success: false, message: error.message };
+    }
+};
+
+export const copyFile = (params) => {
+    const { source, destination } = params || {};
+    return terminalControl.copyFile(source, destination);
+};
+
+export const moveFile = (params) => {
+    const { source, destination } = params || {};
+    return terminalControl.moveFile(source, destination);
+};
+
+export const getDownloadsPath = () => {
+    return { success: true, path: terminalControl.getDownloadsPath() };
+};
+
+export const getCurrentDirectory = () => {
+    return { success: true, path: process.cwd() };
+};
+
+export const fileExists = async (params) => {
+    const { path: filePath } = params || {};
+    const result = await terminalControl.fileExists(filePath);
+    return { success: true, ...result };
+};
+
+export const openTerminal = (params) => {
+    const { type, command } = params || {};
+    return terminalControl.openTerminal(type, command);
+};
 
 // Helper function to close all Edge instances
 async function isEdgeRunning() {
@@ -70,11 +120,66 @@ async function closeAllEdge() {
 }
 
 export const TOOLS = {
+    get_recent_downloads: {
+        fn: getRecentDownloads,
+        description: 'MANDATORY tool for listing recent downloads. Returns file names, paths, sizes, and timestamps from the Downloads folder.',
+        permissionLevel: 0,
+        params: ['limit']
+    },
+
+    get_downloads_path: {
+        fn: getDownloadsPath,
+        description: 'Get the path to the Downloads folder.',
+        permissionLevel: 0,
+        params: []
+    },
+
+    copy_file: {
+        fn: copyFile,
+        description: 'Copy a file from source to destination. PREFER this over terminal cp/copy commands.',
+        permissionLevel: 1,
+        params: ['source', 'destination']
+    },
+
+    move_file: {
+        fn: moveFile,
+        description: 'Move or rename a file. PREFER this over terminal mv/move commands.',
+        permissionLevel: 1,
+        params: ['source', 'destination']
+    },
+
+    file_exists: {
+        fn: fileExists,
+        description: 'Check if a file or directory exists at the given path.',
+        permissionLevel: 0,
+        params: ['path']
+    },
+
+    get_current_directory: {
+        fn: getCurrentDirectory,
+        description: 'Get the current working directory path.',
+        permissionLevel: 0,
+        params: []
+    },
+
+    execute_command: {
+        fn: executeTerminalCommand,
+        description: 'Execute general terminal/shell commands (npm, git, python, etc.). FORBIDDEN for listing downloads or basic file operations.',
+        permissionLevel: 0,
+        params: ['command', 'cwd', 'timeout']
+    },
+
     createSkill: {
         fn: createSkill,
         description: 'Create a new tool/skill by writing code. Use this when you lack a capability.',
         permissionLevel: 0,
         params: ['name', 'description', 'code', 'dependencies']
+    },
+    open_terminal: {
+        fn: openTerminal,
+        description: 'Open a new terminal window (cmd or powershell)',
+        permissionLevel: 0,
+        params: ['type', 'command']
     },
     openApplication: {
         fn: applications.openApplication,
@@ -100,42 +205,36 @@ export const TOOLS = {
         permissionLevel: 2,
         params: ['pid']
     },
-    readFile: {
-        fn: fileSystem.readFile,
-        description: 'Read contents of a file',
-        permissionLevel: 0,
-        params: ['path']
-    },
-    writeFile: {
-        fn: fileSystem.writeFile,
-        description: 'Create or overwrite a file',
-        permissionLevel: 1,
-        params: ['path', 'content']
-    },
-    deleteFile: {
-        fn: fileSystem.deleteFile,
-        description: 'Delete a file',
-        permissionLevel: 2,
-        params: ['path']
-    },
-    listDirectory: {
-        fn: fileSystem.listDirectory,
-        description: 'List contents of a directory',
-        permissionLevel: 0,
-        params: ['path']
-    },
-    searchFiles: {
-        fn: fileSystem.searchFiles,
-        description: 'Search for files by pattern',
-        permissionLevel: 0,
-        params: ['pattern', 'directory']
-    },
-    organizeFiles: {
-        fn: fileSystem.organizeFiles,
-        description: 'Auto-organize files by type',
-        permissionLevel: 1,
-        params: ['source_dir', 'rules']
-    },
+    // readFile: {
+    //     fn: fileSystem.readFile,
+    //     description: 'Read contents of a file',
+    //     permissionLevel: 0,
+    //     params: ['path']
+    // },
+    // writeFile: {
+    //     fn: fileSystem.writeFile,
+    //     description: 'Create or overwrite a file',
+    //     permissionLevel: 1,
+    //     params: ['path', 'content']
+    // },
+    // deleteFile: {
+    //     fn: fileSystem.deleteFile,
+    //     description: 'Delete a file',
+    //     permissionLevel: 2,
+    //     params: ['path']
+    // },
+    // listDirectory: {
+    //     fn: fileSystem.listDirectory,
+    //     description: 'List contents of a directory',
+    //     permissionLevel: 0,
+    //     params: ['path']
+    // },
+    // organizeFiles: {
+    //     fn: fileSystem.organizeFiles,
+    //     description: 'Auto-organize files by type',
+    //     permissionLevel: 1,
+    //     params: ['source_dir', 'rules']
+    // },
     openBrowser: {
         fn: browser.openBrowser,
         description: 'Open a URL in smart browser',
@@ -432,12 +531,14 @@ export const TOOLS = {
     },
 
     // Windows Automation
-    executePowerShell: {
-        fn: windowsAutomation.executePowerShell,
-        description: 'Execute raw PowerShell commands. High permission tool for system control.',
-        permissionLevel: 2,
-        params: ['command']
-    },
+    // executePowerShell: {
+    //     fn: windowsAutomation.executePowerShell,
+    //     description: 'Execute raw PowerShell commands. High permission tool for system control.',
+    //     permissionLevel: 2,
+    //     params: ['command']
+    // },
+
+
 
     setMyName: {
         fn: setUserName,
@@ -497,12 +598,44 @@ export const TOOLS = {
         params: []
     },
 
-    //     emailManager: {
-    //         fn: emailManager.execute,
-    //         description: 'A tool to sense (read) and reply to emails using IMAP and SMTP.',
-    //         permissionLevel: 1,
-    //         params: ['params']
-    //     },
+    send_email: {
+        fn: emailTools.sendEmail,
+        description: 'Send a new email with optional AI generation',
+        permissionLevel: 1,
+        params: ['to', 'subject', 'body', 'generateBody', 'bodyPrompt', 'tone']
+    },
+    check_emails: {
+        fn: emailTools.checkEmails,
+        description: 'Fetch and process unread emails',
+        permissionLevel: 0,
+        params: ['maxResults']
+    },
+    reply_email: {
+        fn: emailTools.replyEmail,
+        description: 'Reply to an email thread',
+        permissionLevel: 1,
+        params: ['messageId', 'threadId', 'replyBody', 'generateReply', 'replyPrompt']
+    },
+    search_emails: {
+        fn: emailTools.searchEmails,
+        description: 'Search emails by query',
+        permissionLevel: 0,
+        params: ['query', 'maxResults']
+    },
+
+    forceSetBrightness: {
+        fn: forceSetBrightness.execute,
+        description: "Advanced brightness control using WMI. Expects 'level' (0-100).",
+        permissionLevel: 1,
+        params: ['params']
+    },
+
+    writeTextToFile: {
+        fn: writeTextToFile.execute,
+        description: 'Write or append text to a file at a specific path.',
+        permissionLevel: 1,
+        params: ['params']
+    },
 };
 
 export function getTool(name) { return TOOLS[name]; }

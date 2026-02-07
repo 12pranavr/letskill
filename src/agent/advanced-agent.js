@@ -1,125 +1,141 @@
 import { GoogleGenerativeAI } from '@google/generative-ai';
-import { AdvancedComputerUse } from '../tools/computer-use-advanced.js';
-import { computerUseTools } from '../ai/tool-definitions.js';
+import { ComputerUse } from '../tools/computer-use.js'; // Legacy wrapper if needed, but we use WindowsTools via Registry now
+import { WindowsTools } from '../tools/WindowsTools.js';
+import { ToolRegistry } from '../gateway/ToolRegistry.js';
+import { WorkspaceManager } from '../workspace/WorkspaceManager.js';
+import { compactSession, estimateTokens } from '../memory/context-manager.js'; // Consolidated context
+import { RateLimiter } from '../utils/rate-limiter.js';
 
 export class AdvancedGeminiAgent {
-    constructor(apiKey, modelName = 'gemini-1.5-pro') {
-        this.genAI = new GoogleGenerativeAI(apiKey);
-        // Use gemini-1.5-pro or 2.0-flash-exp for better tool calling
-        this.modelName = modelName;
-
-        this.computerUse = new AdvancedComputerUse();
-        this.history = [];
+    constructor(config, workspace, toolRegistry) {
+        this.config = config; // { apiKey, model, thinkingLevel }
+        this.workspace = workspace;
+        this.toolRegistry = toolRegistry;
+        this.genAI = new GoogleGenerativeAI(config.apiKey);
+        this.chatSession = null;
+        this.model = null;
+        // API limits: Flash is ~15 RPM on free tier.
+        this.limiter = new RateLimiter(10); // Conservative 10 RPM to be safe
     }
 
     async init() {
+        console.log('[GeminiAgent] Loading system prompt and tools...');
+
+        // 1. Build System Prompt from Workspace
+        const systemPrompt = await this.workspace.buildSystemPrompt();
+
+        // 2. Add Thinking Instructions
+        const thinkingInstructions = {
+            'off': '',
+            'minimal': '\n\nThink briefly before acting.',
+            'low': '\n\nPlan your steps concisely.',
+            'medium': '\n\nAnalyze the request, consider edge cases, and plan step-by-step.',
+            'high': '\n\nPerform deep analysis. Consider risks, alternatives, and validation steps.',
+            'xhigh': '\n\nExhaustive analysis: Break down, simulate, verify, and execute.'
+        };
+
+        const fullPrompt = systemPrompt + (thinkingInstructions[this.config.thinkingLevel] || '');
+
+        // 3. Prepare Tools
+        // Convert internal ToolRegistry format to Gemini format
+        const toolsList = this.toolRegistry.listTools();
+        const geminiTools = [{
+            functionDeclarations: toolsList.map(t => ({
+                name: t.name,
+                description: t.description,
+                parameters: t.parameters
+            }))
+        }];
+
+        // 4. Initialize Model
         this.model = this.genAI.getGenerativeModel({
-            model: this.modelName,
-            tools: [{ functionDeclarations: computerUseTools }]
-        });
-        this.chat = this.model.startChat();
+            model: this.config.model,
+            systemInstruction: fullPrompt,
+            tools: geminiTools
+        }, { apiVersion: 'v1beta' });
+
+        this.chatSession = this.model.startChat();
+        console.log('[GeminiAgent] Initialized.');
     }
 
-    /**
-     * Main Execution Loop
-     */
-    async executeGoal(goal, chatId, bot) {
-        if (!this.chat) await this.init();
+    async chat(sessionId, userMessage) {
+        if (!this.chatSession) await this.init();
 
-        await bot.sendMessage(chatId, '🧠 **Advanced Agent Activated**: Analysis started.');
-
-        const maxSteps = 30;
-
-        for (let step = 0; step < maxSteps; step++) {
-            try {
-                // 1. Snapshot
-                const screenshot = await this.computerUse.screenshot();
-                const screenInfo = await this.computerUse.getScreenInfo();
-
-                // 2. Build Message
-                // For function calling chat, we send the User message + Image
-                const prompt = {
-                    role: 'user',
-                    parts: [
-                        { text: `STEP ${step + 1}/${maxSteps}\nGOAL: ${goal}\nSCREEN: ${screenInfo.width}x${screenInfo.height}\n\nExecute the next step using available tools. If finished, reply with text "TASK COMPLETE".` },
-                        { inlineData: { mimeType: 'image/png', data: screenshot } }
-                    ]
-                };
-
-                // 3. Generate
-                console.log(`[AdvancedAgent] Step ${step + 1}: Sending prompt...`);
-                const result = await this.chat.sendMessage(prompt.parts);
-                const response = result.response;
-                const text = response.text();
-
-                console.log(`[AdvancedAgent] Response: ${text.substring(0, 100)}...`);
-
-                // Check completion
-                if (text && (text.toLowerCase().includes('task complete') || text.toLowerCase().includes('mission accomplished'))) {
-                    await bot.sendMessage(chatId, `✅ **Mission Accomplished**: ${text}`);
-                    return;
-                }
-
-                // Report text thought process
-                if (text) {
-                    await bot.sendMessage(chatId, `🤖 ${text}`);
-                }
-
-                // 4. Handle Function Calls
-                const functionCalls = response.functionCalls();
-                if (functionCalls && functionCalls.length > 0) {
-                    for (const call of functionCalls) {
-                        const { name, args } = call;
-                        console.log(`🔧 Tool Call: ${name}`, args);
-                        await bot.sendMessage(chatId, `🔧 **Tool**: ${name}`);
-
-                        // Execute
-                        const result = await this.executeFunction(name, args);
-
-                        // Send result back to chat (FunctionResponse)
-                        await this.chat.sendMessage([
-                            {
-                                functionResponse: {
-                                    name: name,
-                                    response: { result: result }
-                                }
-                            }
-                        ]);
-                    }
-                } else if (!text) {
-                    // No text, no tools? 
-                    console.log('[AdvancedAgent] Empty response?');
-                }
-
-                // Wait for UI
-                await this.computerUse.wait(1);
-
-            } catch (error) {
-                console.error('[AdvancedAgent] Error:', error);
-                await bot.sendMessage(chatId, `❌ Error: ${error.message}`);
-                break;
-            }
-        }
-    }
-
-    async executeFunction(name, args) {
         try {
-            // Map snake_case to camelCase method names
-            // e.g. mouse_move -> mouseMove
-            const method = name.replace(/_([a-z])/g, (g) => g[1].toUpperCase());
+            // 1. Log to Workspace Memory
+            // await this.workspace.appendToMemory(`User: ${userMessage}`);
 
-            if (typeof this.computerUse[method] === 'function') {
-                return await this.computerUse[method](...Object.values(args));
+            // 2. Send Message (Rate Limited)
+            console.log(`[GeminiAgent] User: ${userMessage.substring(0, 50)}...`);
+
+            const result = await this.limiter.schedule(() => this.chatSession.sendMessage(userMessage));
+            const response = result.response;
+
+            // 3. Handle Function Calls (Recursive Loop)
+            const functionCalls = response.functionCalls();
+            if (functionCalls && functionCalls.length > 0) {
+                return await this.handleFunctionCalls(functionCalls);
             }
 
-            // Direct match?
-            if (typeof this.computerUse[name] === 'function') {
-                return await this.computerUse[name](...Object.values(args));
-            }
+            const text = response.text();
 
-            return { error: `Method ${name} / ${method} not found` };
-        } catch (e) {
-            return { error: e.message };
+            // 4. Log Response
+            // await this.workspace.appendToMemory(`Agent: ${text}`);
+
+            return text;
+
+        } catch (error) {
+            console.error('[GeminiAgent] Chat Error:', error);
+            // Handle error response to user
+            if (error.status === 429) {
+                return "⚠️ I am receiving too many requests. Please wait a moment.";
+            }
+            return `Error: ${error.message}`;
         }
+    }
+
+    async handleFunctionCalls(functionCalls) {
+        const functionResponses = [];
+
+        for (const call of functionCalls) {
+            console.log(`[GeminiAgent] 🛠️ Tool Call: ${call.name}`, call.args);
+
+            try {
+                // Execute Tool via Registry
+                const result = await this.toolRegistry.executeTool(call.name, call.args);
+
+                functionResponses.push({
+                    functionResponse: {
+                        name: call.name,
+                        response: { result: result } // Gemini expects 'result' key usually
+                    }
+                });
+            } catch (e) {
+                console.error(`[GeminiAgent] Tool Error (${call.name}):`, e);
+                functionResponses.push({
+                    functionResponse: {
+                        name: call.name,
+                        response: { error: e.message }
+                    }
+                });
+            }
+        }
+
+        // Send results back to model (Rate Limited)
+        if (this.chatSession) {
+            const result = await this.limiter.schedule(() => this.chatSession.sendMessage(functionResponses));
+            const response = result.response;
+
+            // Recursion: Check for more calls
+            const nextCalls = response.functionCalls();
+            if (nextCalls && nextCalls.length > 0) {
+                return await this.handleFunctionCalls(nextCalls);
+            }
+
+            const text = response.text();
+            console.log(`[GeminiAgent] 🤖 Response: ${text.substring(0, 50)}...`);
+            return text;
+        }
+        return "";
     }
 }

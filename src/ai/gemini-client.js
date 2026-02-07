@@ -49,7 +49,7 @@ class GeminiClient {
      * @param {string} userCommand 
      * @param {string} [imageBase64] - Optional base64 image data
      */
-    async processCommand(userCommand, imageBase64 = null) {
+    async processCommand(userCommand, imageBase64 = null, systemPromptOverride = null) {
         const result = await retryHandler.executeWithRetry(
             async () => {
                 // Check for skills enhancement
@@ -66,7 +66,7 @@ class GeminiClient {
                     console.log(`🎯 Using skills: ${skillsUsed.join(', ')}`);
                 }
 
-                const systemPrompt = await getSystemPrompt();
+                const systemPrompt = systemPromptOverride || await getSystemPrompt();
                 const model = this.genAI.getGenerativeModel({
                     model: this.modelName,
                     generationConfig: {

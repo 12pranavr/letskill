@@ -92,7 +92,10 @@ async function saveProfile() {
 }
 
 export async function setUserName(name) {
-    userProfile.name = name;
+    if (typeof name === 'object' && name.name) {
+        name = name.name;
+    }
+    userProfile.name = String(name);
     await saveProfile();
     return { success: true, message: `Nice to meet you, ${name}! I'll remember that.` };
 }
